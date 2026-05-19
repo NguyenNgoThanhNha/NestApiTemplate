@@ -159,11 +159,105 @@ flowchart TB
 
 [`UnitOfWork`](src/infrastructure/persistence/unit-of-work/unit-of-work.service.ts) bọc `PrismaService`, expose repository theo tên bảng (`sysAccount`, `sysDevice`, `sysRole`, …) và hỗ trợ `executeInTransaction()` cho giao dịch.
 
-### Xác thực
+### Xác thực (JWT) và workflow 401
 
-- Guard toàn cục: [`JwtAuthGuard`](src/modules/auth/guards/jwt-auth.guard.ts)
-- Route công khai: decorator `@Public()` trên handler/controller
-- Swagger: **Bearer Auth** + header `X_DEVICE_UDID` (API key)
+#### Đăng ký toàn cục
+
+Trong [`main.ts`](src/main.ts), mọi route **mặc định yêu cầu JWT**, trừ khi gắn `@Public()`:
+
+```typescript
+app.useGlobalGuards(new JwtAuthGuard(app.get(Reflector)));
+```
+
+#### Luồng xử lý request
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Guard as JwtAuthGuard
+    participant Passport as JwtStrategy
+    participant Controller
+    participant Filter as HttpExceptionFilter
+
+    Client->>Guard: Request (+ Authorization Bearer hoặc không)
+    alt Route có @Public()
+        Guard->>Controller: Cho qua, không check JWT
+    else Route protected
+        Guard->>Passport: AuthGuard jwt
+        alt Thiếu token / sai / hết hạn
+            Passport->>Filter: UnauthorizedException 401
+            Filter->>Client: HTTP 200 + JSON StatusCode 401
+        else Token hợp lệ
+            Passport->>Passport: validate payload
+            Passport->>Controller: request.user
+        end
+    end
+    Controller->>Client: HTTP 200 + StatusCode 200 + Data
+```
+
+#### Các file liên quan
+
+| File | Vai trò |
+|------|---------|
+| [`jwt-auth.guard.ts`](src/modules/auth/guards/jwt-auth.guard.ts) | Đọc `@Public()`; nếu không public → gọi Passport `jwt` |
+| [`jwt.strategy.ts`](src/modules/auth/strategies/jwt.strategy.ts) | Lấy token từ `Authorization: Bearer`, verify HS512 / issuer / audience |
+| [`public.decorator.ts`](src/shared/decorators/public.decorator.ts) | `@Public()` — bỏ qua guard (login, refresh, …) |
+| [`current-user.decorator.ts`](src/shared/decorators/current-user.decorator.ts) | `@CurrentUser()` — lấy user sau khi pass guard |
+| [`http-exception.filter.ts`](src/shared/filters/http-exception.filter.ts) | Bắt lỗi (kể cả 401) → envelope JSON |
+
+#### Route public vs protected
+
+```typescript
+@Public()
+@Post('login')
+signIn() { ... }   // Không cần Bearer token
+
+@Get('get-users')
+getUsers(@CurrentUser() user) { ... }   // Bắt buộc Bearer token
+```
+
+#### 401 được “bắt” ở đâu?
+
+1. **Phát sinh:** `JwtAuthGuard` → Passport → ném `UnauthorizedException` (status nội bộ **401**) khi:
+   - Không có header `Authorization: Bearer`
+   - Token hết hạn, sai secret, sai issuer/audience
+   - Token không đúng định dạng
+
+2. **Format response:** [`HttpExceptionFilter`](src/shared/filters/http-exception.filter.ts) đọc `exception.getStatus()` (= 401) nhưng trả **HTTP 200** với body envelope (giống template .NET):
+
+```json
+{
+  "StatusCode": 401,
+  "Message": "Unauthorized",
+  "Data": null,
+  "TotalRecord": 0
+}
+```
+
+> Client cần kiểm tra field **`StatusCode`** trong body, không chỉ HTTP status.
+
+#### Thứ tự pipeline Nest
+
+```
+Request → CORS → ValidationPipe → JwtAuthGuard → Controller
+                                        ↓ (lỗi)
+                              HttpExceptionFilter
+```
+
+`ResponseInterceptor` chỉ bọc response **thành công**; lỗi auth không đi qua interceptor.
+
+#### Swagger
+
+- **Bearer Auth** — nhập JWT sau khi `POST /api/user/login`
+- Header **`x_device_udid`** — bắt buộc cho login / refresh (xem bảng header bên dưới)
+
+#### So sánh với .NET template
+
+| .NET | NestJS |
+|------|--------|
+| `JwtMiddleware` + `RequireAuthorization()` | `JwtAuthGuard` global |
+| `[AllowAnonymous]` | `@Public()` |
+| `ErrorHandlerMiddleware` + `BaseResponse` | `HttpExceptionFilter` + `StatusCode` trong body |
 
 ## API endpoints
 
@@ -192,7 +286,7 @@ Mọi response thành công được bọc bởi [`ResponseInterceptor`](src/sha
 }
 ```
 
-Lỗi xử lý qua [`HttpExceptionFilter`](src/shared/filters/http-exception.filter.ts) với cùng envelope.
+Lỗi xử lý qua [`HttpExceptionFilter`](src/shared/filters/http-exception.filter.ts) với cùng envelope (HTTP status luôn **200**; mã lỗi nằm ở `StatusCode` — ví dụ **401** Unauthorized, **404** Not Found, **400** Bad Request).
 
 ## Header thiết bị (login / refresh)
 
@@ -212,14 +306,68 @@ Client gửi các header tương ứng hằng số trong [`api-resource.constant
 - Config CLI: [`prisma.config.ts`](prisma.config.ts) — `DATABASE_URL` cho migrate / generate
 - Runtime: [`PrismaService`](src/infrastructure/prisma/prisma.service.ts) + `@prisma/adapter-mssql`
 - Client generated: `src/generated/prisma/` (chạy `npm run prisma:generate`, tự chạy trước `npm run build` qua `prebuild`)
-- **Không** dùng `prisma db push` tự ý trên DB production — schema khớp với migration EF Core của template .NET.
+- **Không** dùng `prisma db push` tự ý trên **DB production** — schema khớp với migration EF Core của template .NET.
 
-Lệnh hữu ích:
+### Chuẩn bị
+
+Đảm bảo file `.env` có `DATABASE_URL` đúng định dạng Prisma (không dùng chuỗi ADO `Server=...;Database=...`):
+
+```env
+DATABASE_URL="sqlserver://localhost:1433;database=ApiTemplate;user=sa;password=YourPassword;encrypt=true;trustServerCertificate=true"
+```
 
 ```bash
-npm run prisma:generate   # Sinh client sau khi đổi schema
-npm run prisma:studio     # GUI xem/sửa dữ liệu (dev)
+npm install
 ```
+
+### Sync schema xuống SQL Server
+
+| Tình huống | Lệnh |
+|------------|------|
+| DB **mới** / dev, chưa có bảng `Template_Sys_*` | `npx prisma db push` |
+| DB mới, muốn có file migration | `npx prisma migrate dev --name init` |
+| DB **đã có** từ .NET (EF đã tạo bảng), schema khớp | Chỉ `npx prisma generate` |
+| Sau khi sửa `schema.prisma` | `npx prisma generate` (+ `db push` hoặc `migrate dev` nếu đổi cấu trúc bảng) |
+
+**DB mới — đẩy schema tạo/cập nhật bảng:**
+
+```bash
+npx prisma db push
+```
+
+**DB mới — dùng migration (có lịch sử trong `prisma/migrations/`):**
+
+```bash
+npx prisma migrate dev --name init
+```
+
+**DB đã có sẵn từ template .NET** — không cần `db push`, chỉ sinh client:
+
+```bash
+npx prisma generate
+npm run start:dev
+```
+
+**Tạo DB từ template .NET (nếu dùng EF Core migration):**
+
+```bash
+cd ../Backend_Api_Template
+dotnet ef database update
+cd ../NestApiTemplate
+npx prisma generate
+```
+
+### Lệnh Prisma thường dùng
+
+```bash
+npm run prisma:generate   # Sinh Prisma Client (src/generated/prisma)
+npx prisma generate       # Tương đương
+npm run prisma:studio     # GUI xem/sửa dữ liệu → http://localhost:5555
+npx prisma db push        # Sync schema → DB (dev)
+npx prisma migrate dev    # Tạo + apply migration (dev)
+```
+
+> **Lưu ý:** SQL Server phải đang chạy; database `ApiTemplate` nên tồn tại (hoặc user có quyền tạo DB). Port trong `DATABASE_URL` phải khớp instance SQL của bạn (ví dụ `1433` hoặc `1436`).
 
 ## Tính năng chưa hoàn thiện (template)
 

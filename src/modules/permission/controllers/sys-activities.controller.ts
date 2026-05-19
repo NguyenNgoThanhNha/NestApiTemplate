@@ -8,7 +8,7 @@ import { SysActivityService } from '../services/sys-activity.service';
 @Controller('api/sysactivities')
 @ApiBearerAuth()
 export class SysActivitiesController {
-  constructor(private readonly service: SysActivityService) {}
+  constructor(private readonly service: SysActivityService) { }
 
   @Post('create-activity')
   create(@CurrentUser() user: CurrentUserPayload, @Body() req: SysActivityDto) {

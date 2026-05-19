@@ -12,7 +12,7 @@ import { entities } from './entities';
         type: 'mssql',
         url: config.get<string>('database.connectionString'),
         entities,
-        synchronize: false,
+        synchronize: true,
         options: {
           trustServerCertificate: true,
         },
@@ -22,4 +22,4 @@ import { entities } from './entities';
   ],
   exports: [TypeOrmModule],
 })
-export class DatabaseModule {}
+export class DatabaseModule { }
