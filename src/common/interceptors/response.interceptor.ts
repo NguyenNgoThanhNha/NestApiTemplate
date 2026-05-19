@@ -1,0 +1,26 @@
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  NestInterceptor,
+} from '@nestjs/common';
+import { Observable, map } from 'rxjs';
+import { BaseResponse } from '../base-response';
+import { createResponseModel } from '../response.util';
+
+@Injectable()
+export class ResponseInterceptor implements NestInterceptor {
+  intercept(_context: ExecutionContext, next: CallHandler): Observable<BaseResponse<unknown>> {
+    return next.handle().pipe(
+      map((data) => {
+        if (data && typeof data === 'object' && 'StatusCode' in data && 'Data' in data) {
+          return data as BaseResponse<unknown>;
+        }
+        if (data && typeof data === 'object' && 'data' in data && 'totalRecord' in data) {
+          return createResponseModel(data.data, data.totalRecord);
+        }
+        return createResponseModel(data);
+      }),
+    );
+  }
+}

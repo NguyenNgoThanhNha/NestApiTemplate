@@ -1,0 +1,98 @@
+# =========================
+# Environment & secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Node.js / NestJS
+# =========================
+# Không dùng prefix ./ — Git ignore không hiểu pattern đó
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# =========================
+# Prisma
+# =========================
+# Bỏ comment dòng dưới nếu muốn generate client lúc build/CI thay vì commit
+# NestApiTemplate/src/generated/prisma/
+
+# =========================
+# .NET / Visual Studio (Backend_Api_Template)
+# =========================
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Oo]ut/
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+*.ncb
+*.sdf
+*.cache
+*.VC.db
+*.VC.VC.opendb
+*.pidb
+*.svclog
+*.log
+TestResult*/
+[Bb]uild[Ll]og.*
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+artifacts/
+project.lock.json
+project.fragment.lock.json
+
+# SQL Server local DB files
+*.mdf
+*.ldf
+*.ndf
+
+# =========================
+# IDE & OS
+# =========================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.cursor/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =========================
+# Uploads & temp
+# =========================
+uploads/
+temp/
+tmp/
+*.tmp

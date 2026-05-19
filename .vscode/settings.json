@@ -1,0 +1,7 @@
+{
+  "prisma.pinToPrisma6": false,
+  "editor.codeLens": true,
+  "typescript.referencesCodeLens.enabled": true,
+  "typescript.implementationCodeLens.enabled": true,
+  "javascript.referencesCodeLens.enabled": true
+}
