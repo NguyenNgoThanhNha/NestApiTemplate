@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model SysAccount
- * Audit fields shared by most entities (maps to .NET BaseEntity)
+ * Sys_Account — tài khoản người dùng.
  */
 export type SysAccountModel = runtime.Types.Result.DefaultSelection<Prisma.$SysAccountPayload>
 
@@ -26,70 +26,52 @@ export type AggregateSysAccount = {
 
 export type SysAccountMinAggregateOutputType = {
   id: string | null
-  code: string | null
-  userName: string | null
   email: string | null
-  phoneNumber: string | null
-  password: string | null
-  firstName: string | null
-  lastName: string | null
-  group: string | null
-  base: string | null
-  note: string | null
-  fullNameNoAccent: string | null
-  avatar: string | null
+  passwordHash: string | null
+  fullName: string | null
+  isActive: boolean | null
+  passwordResetTokenHash: string | null
+  passwordResetTokenExpiresAt: Date | null
   createdDate: Date | null
   createdById: string | null
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean | null
 }
 
 export type SysAccountMaxAggregateOutputType = {
   id: string | null
-  code: string | null
-  userName: string | null
   email: string | null
-  phoneNumber: string | null
-  password: string | null
-  firstName: string | null
-  lastName: string | null
-  group: string | null
-  base: string | null
-  note: string | null
-  fullNameNoAccent: string | null
-  avatar: string | null
+  passwordHash: string | null
+  fullName: string | null
+  isActive: boolean | null
+  passwordResetTokenHash: string | null
+  passwordResetTokenExpiresAt: Date | null
   createdDate: Date | null
   createdById: string | null
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean | null
 }
 
 export type SysAccountCountAggregateOutputType = {
   id: number
-  code: number
-  userName: number
   email: number
-  phoneNumber: number
-  password: number
-  firstName: number
-  lastName: number
-  group: number
-  base: number
-  note: number
-  fullNameNoAccent: number
-  avatar: number
+  passwordHash: number
+  fullName: number
+  isActive: number
+  passwordResetTokenHash: number
+  passwordResetTokenExpiresAt: number
   createdDate: number
   createdById: number
   createdName: number
   updatedDate: number
   updatedById: number
-  updatedName: number
+  updater: number
   isDeleted: number
   _all: number
 }
@@ -97,70 +79,52 @@ export type SysAccountCountAggregateOutputType = {
 
 export type SysAccountMinAggregateInputType = {
   id?: true
-  code?: true
-  userName?: true
   email?: true
-  phoneNumber?: true
-  password?: true
-  firstName?: true
-  lastName?: true
-  group?: true
-  base?: true
-  note?: true
-  fullNameNoAccent?: true
-  avatar?: true
+  passwordHash?: true
+  fullName?: true
+  isActive?: true
+  passwordResetTokenHash?: true
+  passwordResetTokenExpiresAt?: true
   createdDate?: true
   createdById?: true
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
 }
 
 export type SysAccountMaxAggregateInputType = {
   id?: true
-  code?: true
-  userName?: true
   email?: true
-  phoneNumber?: true
-  password?: true
-  firstName?: true
-  lastName?: true
-  group?: true
-  base?: true
-  note?: true
-  fullNameNoAccent?: true
-  avatar?: true
+  passwordHash?: true
+  fullName?: true
+  isActive?: true
+  passwordResetTokenHash?: true
+  passwordResetTokenExpiresAt?: true
   createdDate?: true
   createdById?: true
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
 }
 
 export type SysAccountCountAggregateInputType = {
   id?: true
-  code?: true
-  userName?: true
   email?: true
-  phoneNumber?: true
-  password?: true
-  firstName?: true
-  lastName?: true
-  group?: true
-  base?: true
-  note?: true
-  fullNameNoAccent?: true
-  avatar?: true
+  passwordHash?: true
+  fullName?: true
+  isActive?: true
+  passwordResetTokenHash?: true
+  passwordResetTokenExpiresAt?: true
   createdDate?: true
   createdById?: true
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
   _all?: true
 }
@@ -239,24 +203,18 @@ export type SysAccountGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type SysAccountGroupByOutputType = {
   id: string
-  code: string
-  userName: string
   email: string
-  phoneNumber: string | null
-  password: string | null
-  firstName: string | null
-  lastName: string | null
-  group: string | null
-  base: string | null
-  note: string | null
-  fullNameNoAccent: string | null
-  avatar: string | null
+  passwordHash: string
+  fullName: string
+  isActive: boolean
+  passwordResetTokenHash: string | null
+  passwordResetTokenExpiresAt: Date | null
   createdDate: Date
-  createdById: string
+  createdById: string | null
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean
   _count: SysAccountCountAggregateOutputType | null
   _min: SysAccountMinAggregateOutputType | null
@@ -283,100 +241,81 @@ export type SysAccountWhereInput = {
   OR?: Prisma.SysAccountWhereInput[]
   NOT?: Prisma.SysAccountWhereInput | Prisma.SysAccountWhereInput[]
   id?: Prisma.StringFilter<"SysAccount"> | string
-  code?: Prisma.StringFilter<"SysAccount"> | string
-  userName?: Prisma.StringFilter<"SysAccount"> | string
   email?: Prisma.StringFilter<"SysAccount"> | string
-  phoneNumber?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  password?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  firstName?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  lastName?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  group?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  base?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  note?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  fullNameNoAccent?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  avatar?: Prisma.StringNullableFilter<"SysAccount"> | string | null
+  passwordHash?: Prisma.StringFilter<"SysAccount"> | string
+  fullName?: Prisma.StringFilter<"SysAccount"> | string
+  isActive?: Prisma.BoolFilter<"SysAccount"> | boolean
+  passwordResetTokenHash?: Prisma.StringNullableFilter<"SysAccount"> | string | null
+  passwordResetTokenExpiresAt?: Prisma.DateTimeNullableFilter<"SysAccount"> | Date | string | null
   createdDate?: Prisma.DateTimeFilter<"SysAccount"> | Date | string
-  createdById?: Prisma.StringFilter<"SysAccount"> | string
+  createdById?: Prisma.StringNullableFilter<"SysAccount"> | string | null
   createdName?: Prisma.StringNullableFilter<"SysAccount"> | string | null
   updatedDate?: Prisma.DateTimeNullableFilter<"SysAccount"> | Date | string | null
   updatedById?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  updatedName?: Prisma.StringNullableFilter<"SysAccount"> | string | null
+  updater?: Prisma.StringNullableFilter<"SysAccount"> | string | null
   isDeleted?: Prisma.BoolFilter<"SysAccount"> | boolean
-  devices?: Prisma.SysDeviceListRelationFilter
+  userRoles?: Prisma.SysUserRoleListRelationFilter
+  userActivities?: Prisma.SysUserActivityListRelationFilter
+  refreshTokens?: Prisma.SysRefreshTokenListRelationFilter
 }
 
 export type SysAccountOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  password?: Prisma.SortOrderInput | Prisma.SortOrder
-  firstName?: Prisma.SortOrderInput | Prisma.SortOrder
-  lastName?: Prisma.SortOrderInput | Prisma.SortOrder
-  group?: Prisma.SortOrderInput | Prisma.SortOrder
-  base?: Prisma.SortOrderInput | Prisma.SortOrder
-  note?: Prisma.SortOrderInput | Prisma.SortOrder
-  fullNameNoAccent?: Prisma.SortOrderInput | Prisma.SortOrder
-  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  passwordResetTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordResetTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdDate?: Prisma.SortOrder
-  createdById?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdName?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedDate?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  updater?: Prisma.SortOrderInput | Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
-  devices?: Prisma.SysDeviceOrderByRelationAggregateInput
+  userRoles?: Prisma.SysUserRoleOrderByRelationAggregateInput
+  userActivities?: Prisma.SysUserActivityOrderByRelationAggregateInput
+  refreshTokens?: Prisma.SysRefreshTokenOrderByRelationAggregateInput
 }
 
 export type SysAccountWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  code_userName?: Prisma.SysAccountCodeUserNameCompoundUniqueInput
+  email?: string
   AND?: Prisma.SysAccountWhereInput | Prisma.SysAccountWhereInput[]
   OR?: Prisma.SysAccountWhereInput[]
   NOT?: Prisma.SysAccountWhereInput | Prisma.SysAccountWhereInput[]
-  code?: Prisma.StringFilter<"SysAccount"> | string
-  userName?: Prisma.StringFilter<"SysAccount"> | string
-  email?: Prisma.StringFilter<"SysAccount"> | string
-  phoneNumber?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  password?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  firstName?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  lastName?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  group?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  base?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  note?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  fullNameNoAccent?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  avatar?: Prisma.StringNullableFilter<"SysAccount"> | string | null
+  passwordHash?: Prisma.StringFilter<"SysAccount"> | string
+  fullName?: Prisma.StringFilter<"SysAccount"> | string
+  isActive?: Prisma.BoolFilter<"SysAccount"> | boolean
+  passwordResetTokenHash?: Prisma.StringNullableFilter<"SysAccount"> | string | null
+  passwordResetTokenExpiresAt?: Prisma.DateTimeNullableFilter<"SysAccount"> | Date | string | null
   createdDate?: Prisma.DateTimeFilter<"SysAccount"> | Date | string
-  createdById?: Prisma.StringFilter<"SysAccount"> | string
+  createdById?: Prisma.StringNullableFilter<"SysAccount"> | string | null
   createdName?: Prisma.StringNullableFilter<"SysAccount"> | string | null
   updatedDate?: Prisma.DateTimeNullableFilter<"SysAccount"> | Date | string | null
   updatedById?: Prisma.StringNullableFilter<"SysAccount"> | string | null
-  updatedName?: Prisma.StringNullableFilter<"SysAccount"> | string | null
+  updater?: Prisma.StringNullableFilter<"SysAccount"> | string | null
   isDeleted?: Prisma.BoolFilter<"SysAccount"> | boolean
-  devices?: Prisma.SysDeviceListRelationFilter
-}, "id" | "code_userName">
+  userRoles?: Prisma.SysUserRoleListRelationFilter
+  userActivities?: Prisma.SysUserActivityListRelationFilter
+  refreshTokens?: Prisma.SysRefreshTokenListRelationFilter
+}, "id" | "email">
 
 export type SysAccountOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  password?: Prisma.SortOrderInput | Prisma.SortOrder
-  firstName?: Prisma.SortOrderInput | Prisma.SortOrder
-  lastName?: Prisma.SortOrderInput | Prisma.SortOrder
-  group?: Prisma.SortOrderInput | Prisma.SortOrder
-  base?: Prisma.SortOrderInput | Prisma.SortOrder
-  note?: Prisma.SortOrderInput | Prisma.SortOrder
-  fullNameNoAccent?: Prisma.SortOrderInput | Prisma.SortOrder
-  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  passwordResetTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordResetTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdDate?: Prisma.SortOrder
-  createdById?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdName?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedDate?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  updater?: Prisma.SortOrderInput | Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   _count?: Prisma.SysAccountCountOrderByAggregateInput
   _max?: Prisma.SysAccountMaxOrderByAggregateInput
@@ -388,263 +327,200 @@ export type SysAccountScalarWhereWithAggregatesInput = {
   OR?: Prisma.SysAccountScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SysAccountScalarWhereWithAggregatesInput | Prisma.SysAccountScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"SysAccount"> | string
-  code?: Prisma.StringWithAggregatesFilter<"SysAccount"> | string
-  userName?: Prisma.StringWithAggregatesFilter<"SysAccount"> | string
   email?: Prisma.StringWithAggregatesFilter<"SysAccount"> | string
-  phoneNumber?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  password?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  firstName?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  lastName?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  group?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  base?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  note?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  fullNameNoAccent?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  avatar?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
+  passwordHash?: Prisma.StringWithAggregatesFilter<"SysAccount"> | string
+  fullName?: Prisma.StringWithAggregatesFilter<"SysAccount"> | string
+  isActive?: Prisma.BoolWithAggregatesFilter<"SysAccount"> | boolean
+  passwordResetTokenHash?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
+  passwordResetTokenExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SysAccount"> | Date | string | null
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"SysAccount"> | Date | string
-  createdById?: Prisma.StringWithAggregatesFilter<"SysAccount"> | string
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
   createdName?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
   updatedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SysAccount"> | Date | string | null
   updatedById?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
-  updatedName?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
+  updater?: Prisma.StringNullableWithAggregatesFilter<"SysAccount"> | string | null
   isDeleted?: Prisma.BoolWithAggregatesFilter<"SysAccount"> | boolean
 }
 
 export type SysAccountCreateInput = {
-  id: string
-  code: string
-  userName: string
+  id?: string
   email: string
-  phoneNumber?: string | null
-  password?: string | null
-  firstName?: string | null
-  lastName?: string | null
-  group?: string | null
-  base?: string | null
-  note?: string | null
-  fullNameNoAccent?: string | null
-  avatar?: string | null
-  createdDate: Date | string
-  createdById: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
-  devices?: Prisma.SysDeviceCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.SysUserRoleCreateNestedManyWithoutUserInput
+  userActivities?: Prisma.SysUserActivityCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.SysRefreshTokenCreateNestedManyWithoutUserInput
 }
 
 export type SysAccountUncheckedCreateInput = {
-  id: string
-  code: string
-  userName: string
+  id?: string
   email: string
-  phoneNumber?: string | null
-  password?: string | null
-  firstName?: string | null
-  lastName?: string | null
-  group?: string | null
-  base?: string | null
-  note?: string | null
-  fullNameNoAccent?: string | null
-  avatar?: string | null
-  createdDate: Date | string
-  createdById: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
-  devices?: Prisma.SysDeviceUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.SysUserRoleUncheckedCreateNestedManyWithoutUserInput
+  userActivities?: Prisma.SysUserActivityUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.SysRefreshTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type SysAccountUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  group?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  base?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fullNameNoAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  devices?: Prisma.SysDeviceUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.SysUserRoleUpdateManyWithoutUserNestedInput
+  userActivities?: Prisma.SysUserActivityUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.SysRefreshTokenUpdateManyWithoutUserNestedInput
 }
 
 export type SysAccountUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  group?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  base?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fullNameNoAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  devices?: Prisma.SysDeviceUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.SysUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  userActivities?: Prisma.SysUserActivityUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.SysRefreshTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type SysAccountCreateManyInput = {
-  id: string
-  code: string
-  userName: string
+  id?: string
   email: string
-  phoneNumber?: string | null
-  password?: string | null
-  firstName?: string | null
-  lastName?: string | null
-  group?: string | null
-  base?: string | null
-  note?: string | null
-  fullNameNoAccent?: string | null
-  avatar?: string | null
-  createdDate: Date | string
-  createdById: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
 export type SysAccountUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  group?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  base?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fullNameNoAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SysAccountUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  group?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  base?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fullNameNoAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-}
-
-export type SysAccountCodeUserNameCompoundUniqueInput = {
-  code: string
-  userName: string
 }
 
 export type SysAccountCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  phoneNumber?: Prisma.SortOrder
-  password?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  group?: Prisma.SortOrder
-  base?: Prisma.SortOrder
-  note?: Prisma.SortOrder
-  fullNameNoAccent?: Prisma.SortOrder
-  avatar?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  passwordResetTokenHash?: Prisma.SortOrder
+  passwordResetTokenExpiresAt?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
 }
 
 export type SysAccountMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  phoneNumber?: Prisma.SortOrder
-  password?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  group?: Prisma.SortOrder
-  base?: Prisma.SortOrder
-  note?: Prisma.SortOrder
-  fullNameNoAccent?: Prisma.SortOrder
-  avatar?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  passwordResetTokenHash?: Prisma.SortOrder
+  passwordResetTokenExpiresAt?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
 }
 
 export type SysAccountMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  code?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  phoneNumber?: Prisma.SortOrder
-  password?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  group?: Prisma.SortOrder
-  base?: Prisma.SortOrder
-  note?: Prisma.SortOrder
-  fullNameNoAccent?: Prisma.SortOrder
-  avatar?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  passwordResetTokenHash?: Prisma.SortOrder
+  passwordResetTokenExpiresAt?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
 }
 
@@ -657,142 +533,338 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
 }
 
-export type SysAccountCreateNestedOneWithoutDevicesInput = {
-  create?: Prisma.XOR<Prisma.SysAccountCreateWithoutDevicesInput, Prisma.SysAccountUncheckedCreateWithoutDevicesInput>
-  connectOrCreate?: Prisma.SysAccountCreateOrConnectWithoutDevicesInput
+export type SysAccountCreateNestedOneWithoutUserRolesInput = {
+  create?: Prisma.XOR<Prisma.SysAccountCreateWithoutUserRolesInput, Prisma.SysAccountUncheckedCreateWithoutUserRolesInput>
+  connectOrCreate?: Prisma.SysAccountCreateOrConnectWithoutUserRolesInput
   connect?: Prisma.SysAccountWhereUniqueInput
 }
 
-export type SysAccountUpdateOneRequiredWithoutDevicesNestedInput = {
-  create?: Prisma.XOR<Prisma.SysAccountCreateWithoutDevicesInput, Prisma.SysAccountUncheckedCreateWithoutDevicesInput>
-  connectOrCreate?: Prisma.SysAccountCreateOrConnectWithoutDevicesInput
-  upsert?: Prisma.SysAccountUpsertWithoutDevicesInput
+export type SysAccountUpdateOneRequiredWithoutUserRolesNestedInput = {
+  create?: Prisma.XOR<Prisma.SysAccountCreateWithoutUserRolesInput, Prisma.SysAccountUncheckedCreateWithoutUserRolesInput>
+  connectOrCreate?: Prisma.SysAccountCreateOrConnectWithoutUserRolesInput
+  upsert?: Prisma.SysAccountUpsertWithoutUserRolesInput
   connect?: Prisma.SysAccountWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.SysAccountUpdateToOneWithWhereWithoutDevicesInput, Prisma.SysAccountUpdateWithoutDevicesInput>, Prisma.SysAccountUncheckedUpdateWithoutDevicesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SysAccountUpdateToOneWithWhereWithoutUserRolesInput, Prisma.SysAccountUpdateWithoutUserRolesInput>, Prisma.SysAccountUncheckedUpdateWithoutUserRolesInput>
 }
 
-export type SysAccountCreateWithoutDevicesInput = {
-  id: string
-  code: string
-  userName: string
+export type SysAccountCreateNestedOneWithoutUserActivitiesInput = {
+  create?: Prisma.XOR<Prisma.SysAccountCreateWithoutUserActivitiesInput, Prisma.SysAccountUncheckedCreateWithoutUserActivitiesInput>
+  connectOrCreate?: Prisma.SysAccountCreateOrConnectWithoutUserActivitiesInput
+  connect?: Prisma.SysAccountWhereUniqueInput
+}
+
+export type SysAccountUpdateOneRequiredWithoutUserActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.SysAccountCreateWithoutUserActivitiesInput, Prisma.SysAccountUncheckedCreateWithoutUserActivitiesInput>
+  connectOrCreate?: Prisma.SysAccountCreateOrConnectWithoutUserActivitiesInput
+  upsert?: Prisma.SysAccountUpsertWithoutUserActivitiesInput
+  connect?: Prisma.SysAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SysAccountUpdateToOneWithWhereWithoutUserActivitiesInput, Prisma.SysAccountUpdateWithoutUserActivitiesInput>, Prisma.SysAccountUncheckedUpdateWithoutUserActivitiesInput>
+}
+
+export type SysAccountCreateNestedOneWithoutRefreshTokensInput = {
+  create?: Prisma.XOR<Prisma.SysAccountCreateWithoutRefreshTokensInput, Prisma.SysAccountUncheckedCreateWithoutRefreshTokensInput>
+  connectOrCreate?: Prisma.SysAccountCreateOrConnectWithoutRefreshTokensInput
+  connect?: Prisma.SysAccountWhereUniqueInput
+}
+
+export type SysAccountUpdateOneRequiredWithoutRefreshTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.SysAccountCreateWithoutRefreshTokensInput, Prisma.SysAccountUncheckedCreateWithoutRefreshTokensInput>
+  connectOrCreate?: Prisma.SysAccountCreateOrConnectWithoutRefreshTokensInput
+  upsert?: Prisma.SysAccountUpsertWithoutRefreshTokensInput
+  connect?: Prisma.SysAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SysAccountUpdateToOneWithWhereWithoutRefreshTokensInput, Prisma.SysAccountUpdateWithoutRefreshTokensInput>, Prisma.SysAccountUncheckedUpdateWithoutRefreshTokensInput>
+}
+
+export type SysAccountCreateWithoutUserRolesInput = {
+  id?: string
   email: string
-  phoneNumber?: string | null
-  password?: string | null
-  firstName?: string | null
-  lastName?: string | null
-  group?: string | null
-  base?: string | null
-  note?: string | null
-  fullNameNoAccent?: string | null
-  avatar?: string | null
-  createdDate: Date | string
-  createdById: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
+  userActivities?: Prisma.SysUserActivityCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.SysRefreshTokenCreateNestedManyWithoutUserInput
 }
 
-export type SysAccountUncheckedCreateWithoutDevicesInput = {
-  id: string
-  code: string
-  userName: string
+export type SysAccountUncheckedCreateWithoutUserRolesInput = {
+  id?: string
   email: string
-  phoneNumber?: string | null
-  password?: string | null
-  firstName?: string | null
-  lastName?: string | null
-  group?: string | null
-  base?: string | null
-  note?: string | null
-  fullNameNoAccent?: string | null
-  avatar?: string | null
-  createdDate: Date | string
-  createdById: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
+  userActivities?: Prisma.SysUserActivityUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.SysRefreshTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
-export type SysAccountCreateOrConnectWithoutDevicesInput = {
+export type SysAccountCreateOrConnectWithoutUserRolesInput = {
   where: Prisma.SysAccountWhereUniqueInput
-  create: Prisma.XOR<Prisma.SysAccountCreateWithoutDevicesInput, Prisma.SysAccountUncheckedCreateWithoutDevicesInput>
+  create: Prisma.XOR<Prisma.SysAccountCreateWithoutUserRolesInput, Prisma.SysAccountUncheckedCreateWithoutUserRolesInput>
 }
 
-export type SysAccountUpsertWithoutDevicesInput = {
-  update: Prisma.XOR<Prisma.SysAccountUpdateWithoutDevicesInput, Prisma.SysAccountUncheckedUpdateWithoutDevicesInput>
-  create: Prisma.XOR<Prisma.SysAccountCreateWithoutDevicesInput, Prisma.SysAccountUncheckedCreateWithoutDevicesInput>
+export type SysAccountUpsertWithoutUserRolesInput = {
+  update: Prisma.XOR<Prisma.SysAccountUpdateWithoutUserRolesInput, Prisma.SysAccountUncheckedUpdateWithoutUserRolesInput>
+  create: Prisma.XOR<Prisma.SysAccountCreateWithoutUserRolesInput, Prisma.SysAccountUncheckedCreateWithoutUserRolesInput>
   where?: Prisma.SysAccountWhereInput
 }
 
-export type SysAccountUpdateToOneWithWhereWithoutDevicesInput = {
+export type SysAccountUpdateToOneWithWhereWithoutUserRolesInput = {
   where?: Prisma.SysAccountWhereInput
-  data: Prisma.XOR<Prisma.SysAccountUpdateWithoutDevicesInput, Prisma.SysAccountUncheckedUpdateWithoutDevicesInput>
+  data: Prisma.XOR<Prisma.SysAccountUpdateWithoutUserRolesInput, Prisma.SysAccountUncheckedUpdateWithoutUserRolesInput>
 }
 
-export type SysAccountUpdateWithoutDevicesInput = {
+export type SysAccountUpdateWithoutUserRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  group?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  base?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fullNameNoAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userActivities?: Prisma.SysUserActivityUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.SysRefreshTokenUpdateManyWithoutUserNestedInput
 }
 
-export type SysAccountUncheckedUpdateWithoutDevicesInput = {
+export type SysAccountUncheckedUpdateWithoutUserRolesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  group?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  base?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fullNameNoAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userActivities?: Prisma.SysUserActivityUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.SysRefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type SysAccountCreateWithoutUserActivitiesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+  userRoles?: Prisma.SysUserRoleCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.SysRefreshTokenCreateNestedManyWithoutUserInput
+}
+
+export type SysAccountUncheckedCreateWithoutUserActivitiesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+  userRoles?: Prisma.SysUserRoleUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.SysRefreshTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type SysAccountCreateOrConnectWithoutUserActivitiesInput = {
+  where: Prisma.SysAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.SysAccountCreateWithoutUserActivitiesInput, Prisma.SysAccountUncheckedCreateWithoutUserActivitiesInput>
+}
+
+export type SysAccountUpsertWithoutUserActivitiesInput = {
+  update: Prisma.XOR<Prisma.SysAccountUpdateWithoutUserActivitiesInput, Prisma.SysAccountUncheckedUpdateWithoutUserActivitiesInput>
+  create: Prisma.XOR<Prisma.SysAccountCreateWithoutUserActivitiesInput, Prisma.SysAccountUncheckedCreateWithoutUserActivitiesInput>
+  where?: Prisma.SysAccountWhereInput
+}
+
+export type SysAccountUpdateToOneWithWhereWithoutUserActivitiesInput = {
+  where?: Prisma.SysAccountWhereInput
+  data: Prisma.XOR<Prisma.SysAccountUpdateWithoutUserActivitiesInput, Prisma.SysAccountUncheckedUpdateWithoutUserActivitiesInput>
+}
+
+export type SysAccountUpdateWithoutUserActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.SysUserRoleUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.SysRefreshTokenUpdateManyWithoutUserNestedInput
+}
+
+export type SysAccountUncheckedUpdateWithoutUserActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.SysUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.SysRefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type SysAccountCreateWithoutRefreshTokensInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+  userRoles?: Prisma.SysUserRoleCreateNestedManyWithoutUserInput
+  userActivities?: Prisma.SysUserActivityCreateNestedManyWithoutUserInput
+}
+
+export type SysAccountUncheckedCreateWithoutRefreshTokensInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  passwordResetTokenHash?: string | null
+  passwordResetTokenExpiresAt?: Date | string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+  userRoles?: Prisma.SysUserRoleUncheckedCreateNestedManyWithoutUserInput
+  userActivities?: Prisma.SysUserActivityUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type SysAccountCreateOrConnectWithoutRefreshTokensInput = {
+  where: Prisma.SysAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.SysAccountCreateWithoutRefreshTokensInput, Prisma.SysAccountUncheckedCreateWithoutRefreshTokensInput>
+}
+
+export type SysAccountUpsertWithoutRefreshTokensInput = {
+  update: Prisma.XOR<Prisma.SysAccountUpdateWithoutRefreshTokensInput, Prisma.SysAccountUncheckedUpdateWithoutRefreshTokensInput>
+  create: Prisma.XOR<Prisma.SysAccountCreateWithoutRefreshTokensInput, Prisma.SysAccountUncheckedCreateWithoutRefreshTokensInput>
+  where?: Prisma.SysAccountWhereInput
+}
+
+export type SysAccountUpdateToOneWithWhereWithoutRefreshTokensInput = {
+  where?: Prisma.SysAccountWhereInput
+  data: Prisma.XOR<Prisma.SysAccountUpdateWithoutRefreshTokensInput, Prisma.SysAccountUncheckedUpdateWithoutRefreshTokensInput>
+}
+
+export type SysAccountUpdateWithoutRefreshTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.SysUserRoleUpdateManyWithoutUserNestedInput
+  userActivities?: Prisma.SysUserActivityUpdateManyWithoutUserNestedInput
+}
+
+export type SysAccountUncheckedUpdateWithoutRefreshTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.SysUserRoleUncheckedUpdateManyWithoutUserNestedInput
+  userActivities?: Prisma.SysUserActivityUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -801,11 +873,15 @@ export type SysAccountUncheckedUpdateWithoutDevicesInput = {
  */
 
 export type SysAccountCountOutputType = {
-  devices: number
+  userRoles: number
+  userActivities: number
+  refreshTokens: number
 }
 
 export type SysAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  devices?: boolean | SysAccountCountOutputTypeCountDevicesArgs
+  userRoles?: boolean | SysAccountCountOutputTypeCountUserRolesArgs
+  userActivities?: boolean | SysAccountCountOutputTypeCountUserActivitiesArgs
+  refreshTokens?: boolean | SysAccountCountOutputTypeCountRefreshTokensArgs
 }
 
 /**
@@ -821,33 +897,43 @@ export type SysAccountCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
 /**
  * SysAccountCountOutputType without action
  */
-export type SysAccountCountOutputTypeCountDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SysDeviceWhereInput
+export type SysAccountCountOutputTypeCountUserRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SysUserRoleWhereInput
+}
+
+/**
+ * SysAccountCountOutputType without action
+ */
+export type SysAccountCountOutputTypeCountUserActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SysUserActivityWhereInput
+}
+
+/**
+ * SysAccountCountOutputType without action
+ */
+export type SysAccountCountOutputTypeCountRefreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SysRefreshTokenWhereInput
 }
 
 
 export type SysAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  code?: boolean
-  userName?: boolean
   email?: boolean
-  phoneNumber?: boolean
-  password?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  group?: boolean
-  base?: boolean
-  note?: boolean
-  fullNameNoAccent?: boolean
-  avatar?: boolean
+  passwordHash?: boolean
+  fullName?: boolean
+  isActive?: boolean
+  passwordResetTokenHash?: boolean
+  passwordResetTokenExpiresAt?: boolean
   createdDate?: boolean
   createdById?: boolean
   createdName?: boolean
   updatedDate?: boolean
   updatedById?: boolean
-  updatedName?: boolean
+  updater?: boolean
   isDeleted?: boolean
-  devices?: boolean | Prisma.SysAccount$devicesArgs<ExtArgs>
+  userRoles?: boolean | Prisma.SysAccount$userRolesArgs<ExtArgs>
+  userActivities?: boolean | Prisma.SysAccount$userActivitiesArgs<ExtArgs>
+  refreshTokens?: boolean | Prisma.SysAccount$refreshTokensArgs<ExtArgs>
   _count?: boolean | Prisma.SysAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sysAccount"]>
 
@@ -855,58 +941,50 @@ export type SysAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type SysAccountSelectScalar = {
   id?: boolean
-  code?: boolean
-  userName?: boolean
   email?: boolean
-  phoneNumber?: boolean
-  password?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  group?: boolean
-  base?: boolean
-  note?: boolean
-  fullNameNoAccent?: boolean
-  avatar?: boolean
+  passwordHash?: boolean
+  fullName?: boolean
+  isActive?: boolean
+  passwordResetTokenHash?: boolean
+  passwordResetTokenExpiresAt?: boolean
   createdDate?: boolean
   createdById?: boolean
   createdName?: boolean
   updatedDate?: boolean
   updatedById?: boolean
-  updatedName?: boolean
+  updater?: boolean
   isDeleted?: boolean
 }
 
-export type SysAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "userName" | "email" | "phoneNumber" | "password" | "firstName" | "lastName" | "group" | "base" | "note" | "fullNameNoAccent" | "avatar" | "createdDate" | "createdById" | "createdName" | "updatedDate" | "updatedById" | "updatedName" | "isDeleted", ExtArgs["result"]["sysAccount"]>
+export type SysAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "fullName" | "isActive" | "passwordResetTokenHash" | "passwordResetTokenExpiresAt" | "createdDate" | "createdById" | "createdName" | "updatedDate" | "updatedById" | "updater" | "isDeleted", ExtArgs["result"]["sysAccount"]>
 export type SysAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  devices?: boolean | Prisma.SysAccount$devicesArgs<ExtArgs>
+  userRoles?: boolean | Prisma.SysAccount$userRolesArgs<ExtArgs>
+  userActivities?: boolean | Prisma.SysAccount$userActivitiesArgs<ExtArgs>
+  refreshTokens?: boolean | Prisma.SysAccount$refreshTokensArgs<ExtArgs>
   _count?: boolean | Prisma.SysAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $SysAccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SysAccount"
   objects: {
-    devices: Prisma.$SysDevicePayload<ExtArgs>[]
+    userRoles: Prisma.$SysUserRolePayload<ExtArgs>[]
+    userActivities: Prisma.$SysUserActivityPayload<ExtArgs>[]
+    refreshTokens: Prisma.$SysRefreshTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    code: string
-    userName: string
     email: string
-    phoneNumber: string | null
-    password: string | null
-    firstName: string | null
-    lastName: string | null
-    group: string | null
-    base: string | null
-    note: string | null
-    fullNameNoAccent: string | null
-    avatar: string | null
+    passwordHash: string
+    fullName: string
+    isActive: boolean
+    passwordResetTokenHash: string | null
+    passwordResetTokenExpiresAt: Date | null
     createdDate: Date
-    createdById: string
+    createdById: string | null
     createdName: string | null
     updatedDate: Date | null
     updatedById: string | null
-    updatedName: string | null
+    updater: string | null
     isDeleted: boolean
   }, ExtArgs["result"]["sysAccount"]>
   composites: {}
@@ -1248,7 +1326,9 @@ readonly fields: SysAccountFieldRefs;
  */
 export interface Prisma__SysAccountClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  devices<T extends Prisma.SysAccount$devicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SysAccount$devicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SysDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userRoles<T extends Prisma.SysAccount$userRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SysAccount$userRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SysUserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userActivities<T extends Prisma.SysAccount$userActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SysAccount$userActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SysUserActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refreshTokens<T extends Prisma.SysAccount$refreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SysAccount$refreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SysRefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1279,24 +1359,18 @@ export interface Prisma__SysAccountClient<T, Null = never, ExtArgs extends runti
  */
 export interface SysAccountFieldRefs {
   readonly id: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly code: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly userName: Prisma.FieldRef<"SysAccount", 'String'>
   readonly email: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly phoneNumber: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly password: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly firstName: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly lastName: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly group: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly base: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly note: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly fullNameNoAccent: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly avatar: Prisma.FieldRef<"SysAccount", 'String'>
+  readonly passwordHash: Prisma.FieldRef<"SysAccount", 'String'>
+  readonly fullName: Prisma.FieldRef<"SysAccount", 'String'>
+  readonly isActive: Prisma.FieldRef<"SysAccount", 'Boolean'>
+  readonly passwordResetTokenHash: Prisma.FieldRef<"SysAccount", 'String'>
+  readonly passwordResetTokenExpiresAt: Prisma.FieldRef<"SysAccount", 'DateTime'>
   readonly createdDate: Prisma.FieldRef<"SysAccount", 'DateTime'>
   readonly createdById: Prisma.FieldRef<"SysAccount", 'String'>
   readonly createdName: Prisma.FieldRef<"SysAccount", 'String'>
   readonly updatedDate: Prisma.FieldRef<"SysAccount", 'DateTime'>
   readonly updatedById: Prisma.FieldRef<"SysAccount", 'String'>
-  readonly updatedName: Prisma.FieldRef<"SysAccount", 'String'>
+  readonly updater: Prisma.FieldRef<"SysAccount", 'String'>
   readonly isDeleted: Prisma.FieldRef<"SysAccount", 'Boolean'>
 }
     
@@ -1645,27 +1719,75 @@ export type SysAccountDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * SysAccount.devices
+ * SysAccount.userRoles
  */
-export type SysAccount$devicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type SysAccount$userRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the SysDevice
+   * Select specific fields to fetch from the SysUserRole
    */
-  select?: Prisma.SysDeviceSelect<ExtArgs> | null
+  select?: Prisma.SysUserRoleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the SysDevice
+   * Omit specific fields from the SysUserRole
    */
-  omit?: Prisma.SysDeviceOmit<ExtArgs> | null
+  omit?: Prisma.SysUserRoleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SysDeviceInclude<ExtArgs> | null
-  where?: Prisma.SysDeviceWhereInput
-  orderBy?: Prisma.SysDeviceOrderByWithRelationInput | Prisma.SysDeviceOrderByWithRelationInput[]
-  cursor?: Prisma.SysDeviceWhereUniqueInput
+  include?: Prisma.SysUserRoleInclude<ExtArgs> | null
+  where?: Prisma.SysUserRoleWhereInput
+  orderBy?: Prisma.SysUserRoleOrderByWithRelationInput | Prisma.SysUserRoleOrderByWithRelationInput[]
+  cursor?: Prisma.SysUserRoleWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.SysDeviceScalarFieldEnum | Prisma.SysDeviceScalarFieldEnum[]
+  distinct?: Prisma.SysUserRoleScalarFieldEnum | Prisma.SysUserRoleScalarFieldEnum[]
+}
+
+/**
+ * SysAccount.userActivities
+ */
+export type SysAccount$userActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SysUserActivity
+   */
+  select?: Prisma.SysUserActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SysUserActivity
+   */
+  omit?: Prisma.SysUserActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SysUserActivityInclude<ExtArgs> | null
+  where?: Prisma.SysUserActivityWhereInput
+  orderBy?: Prisma.SysUserActivityOrderByWithRelationInput | Prisma.SysUserActivityOrderByWithRelationInput[]
+  cursor?: Prisma.SysUserActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SysUserActivityScalarFieldEnum | Prisma.SysUserActivityScalarFieldEnum[]
+}
+
+/**
+ * SysAccount.refreshTokens
+ */
+export type SysAccount$refreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SysRefreshToken
+   */
+  select?: Prisma.SysRefreshTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SysRefreshToken
+   */
+  omit?: Prisma.SysRefreshTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SysRefreshTokenInclude<ExtArgs> | null
+  where?: Prisma.SysRefreshTokenWhereInput
+  orderBy?: Prisma.SysRefreshTokenOrderByWithRelationInput | Prisma.SysRefreshTokenOrderByWithRelationInput[]
+  cursor?: Prisma.SysRefreshTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SysRefreshTokenScalarFieldEnum | Prisma.SysRefreshTokenScalarFieldEnum[]
 }
 
 /**

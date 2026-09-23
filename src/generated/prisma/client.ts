@@ -41,36 +41,42 @@ export { Prisma }
 
 /**
  * Model SysAccount
- * Audit fields shared by most entities (maps to .NET BaseEntity)
+ * Sys_Account — tài khoản người dùng.
  */
 export type SysAccount = Prisma.SysAccountModel
 /**
- * Model SysDevice
- * 
- */
-export type SysDevice = Prisma.SysDeviceModel
-/**
- * Model SysActivity
- * 
- */
-export type SysActivity = Prisma.SysActivityModel
-/**
  * Model SysRole
- * 
+ * Sys_Role — RoleType = 1 là Admin (toàn quyền, không sửa/xóa được).
  */
 export type SysRole = Prisma.SysRoleModel
 /**
+ * Model SysActivity
+ * Sys_Activity — một chức năng cần phân quyền (mã khai trong ConstActivity).
+ */
+export type SysActivity = Prisma.SysActivityModel
+/**
  * Model SysUserRole
- * 
+ * Sys_UserRole — user ↔ role (nhiều-nhiều).
  */
 export type SysUserRole = Prisma.SysUserRoleModel
 /**
  * Model SysRoleActivity
- * 
+ * Sys_RoleActivity — quyền C/R/U/D của role trên một activity.
  */
 export type SysRoleActivity = Prisma.SysRoleActivityModel
 /**
  * Model SysUserActivity
- * 
+ * Sys_UserActivity — quyền RIÊNG của một tài khoản (cộng thêm vào quyền từ role).
  */
 export type SysUserActivity = Prisma.SysUserActivityModel
+/**
+ * Model SysRefreshToken
+ * Sys_RefreshToken — chỉ lưu hash SHA-256 (hex HOA, giống Convert.ToHexString của .NET).
+ */
+export type SysRefreshToken = Prisma.SysRefreshTokenModel
+/**
+ * Model SysLogApi
+ * Sys_LogApi — log request/response API để debug. Chỉ thêm, không sửa, không xóa mềm
+ * (không có cột BaseEntity); job dọn dẹp xóa cứng theo ApiLogging retentionDays.
+ */
+export type SysLogApi = Prisma.SysLogApiModel

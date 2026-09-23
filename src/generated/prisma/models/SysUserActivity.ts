@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model SysUserActivity
- * 
+ * Sys_UserActivity — quyền RIÊNG của một tài khoản (cộng thêm vào quyền từ role).
  */
 export type SysUserActivityModel = runtime.Types.Result.DefaultSelection<Prisma.$SysUserActivityPayload>
 
@@ -38,7 +38,7 @@ export type SysUserActivityMinAggregateOutputType = {
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean | null
 }
 
@@ -56,7 +56,7 @@ export type SysUserActivityMaxAggregateOutputType = {
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean | null
 }
 
@@ -74,7 +74,7 @@ export type SysUserActivityCountAggregateOutputType = {
   createdName: number
   updatedDate: number
   updatedById: number
-  updatedName: number
+  updater: number
   isDeleted: number
   _all: number
 }
@@ -94,7 +94,7 @@ export type SysUserActivityMinAggregateInputType = {
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
 }
 
@@ -112,7 +112,7 @@ export type SysUserActivityMaxAggregateInputType = {
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
 }
 
@@ -130,7 +130,7 @@ export type SysUserActivityCountAggregateInputType = {
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
   _all?: true
 }
@@ -217,11 +217,11 @@ export type SysUserActivityGroupByOutputType = {
   d: boolean
   description: string | null
   createdDate: Date
-  createdById: string
+  createdById: string | null
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean
   _count: SysUserActivityCountAggregateOutputType | null
   _min: SysUserActivityMinAggregateOutputType | null
@@ -256,12 +256,13 @@ export type SysUserActivityWhereInput = {
   d?: Prisma.BoolFilter<"SysUserActivity"> | boolean
   description?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
   createdDate?: Prisma.DateTimeFilter<"SysUserActivity"> | Date | string
-  createdById?: Prisma.StringFilter<"SysUserActivity"> | string
+  createdById?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
   createdName?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
   updatedDate?: Prisma.DateTimeNullableFilter<"SysUserActivity"> | Date | string | null
   updatedById?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
-  updatedName?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
+  updater?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
   isDeleted?: Prisma.BoolFilter<"SysUserActivity"> | boolean
+  user?: Prisma.XOR<Prisma.SysAccountScalarRelationFilter, Prisma.SysAccountWhereInput>
   activity?: Prisma.XOR<Prisma.SysActivityScalarRelationFilter, Prisma.SysActivityWhereInput>
 }
 
@@ -275,17 +276,19 @@ export type SysUserActivityOrderByWithRelationInput = {
   d?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdDate?: Prisma.SortOrder
-  createdById?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdName?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedDate?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  updater?: Prisma.SortOrderInput | Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  user?: Prisma.SysAccountOrderByWithRelationInput
   activity?: Prisma.SysActivityOrderByWithRelationInput
 }
 
 export type SysUserActivityWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_activityId?: Prisma.SysUserActivityUserIdActivityIdCompoundUniqueInput
   AND?: Prisma.SysUserActivityWhereInput | Prisma.SysUserActivityWhereInput[]
   OR?: Prisma.SysUserActivityWhereInput[]
   NOT?: Prisma.SysUserActivityWhereInput | Prisma.SysUserActivityWhereInput[]
@@ -297,14 +300,15 @@ export type SysUserActivityWhereUniqueInput = Prisma.AtLeast<{
   d?: Prisma.BoolFilter<"SysUserActivity"> | boolean
   description?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
   createdDate?: Prisma.DateTimeFilter<"SysUserActivity"> | Date | string
-  createdById?: Prisma.StringFilter<"SysUserActivity"> | string
+  createdById?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
   createdName?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
   updatedDate?: Prisma.DateTimeNullableFilter<"SysUserActivity"> | Date | string | null
   updatedById?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
-  updatedName?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
+  updater?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
   isDeleted?: Prisma.BoolFilter<"SysUserActivity"> | boolean
+  user?: Prisma.XOR<Prisma.SysAccountScalarRelationFilter, Prisma.SysAccountWhereInput>
   activity?: Prisma.XOR<Prisma.SysActivityScalarRelationFilter, Prisma.SysActivityWhereInput>
-}, "id">
+}, "id" | "userId_activityId">
 
 export type SysUserActivityOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -316,11 +320,11 @@ export type SysUserActivityOrderByWithAggregationInput = {
   d?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdDate?: Prisma.SortOrder
-  createdById?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdName?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedDate?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  updater?: Prisma.SortOrderInput | Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   _count?: Prisma.SysUserActivityCountOrderByAggregateInput
   _max?: Prisma.SysUserActivityMaxOrderByAggregateInput
@@ -340,34 +344,34 @@ export type SysUserActivityScalarWhereWithAggregatesInput = {
   d?: Prisma.BoolWithAggregatesFilter<"SysUserActivity"> | boolean
   description?: Prisma.StringNullableWithAggregatesFilter<"SysUserActivity"> | string | null
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"SysUserActivity"> | Date | string
-  createdById?: Prisma.StringWithAggregatesFilter<"SysUserActivity"> | string
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"SysUserActivity"> | string | null
   createdName?: Prisma.StringNullableWithAggregatesFilter<"SysUserActivity"> | string | null
   updatedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SysUserActivity"> | Date | string | null
   updatedById?: Prisma.StringNullableWithAggregatesFilter<"SysUserActivity"> | string | null
-  updatedName?: Prisma.StringNullableWithAggregatesFilter<"SysUserActivity"> | string | null
+  updater?: Prisma.StringNullableWithAggregatesFilter<"SysUserActivity"> | string | null
   isDeleted?: Prisma.BoolWithAggregatesFilter<"SysUserActivity"> | boolean
 }
 
 export type SysUserActivityCreateInput = {
-  id: string
-  userId: string
+  id?: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
+  user: Prisma.SysAccountCreateNestedOneWithoutUserActivitiesInput
   activity: Prisma.SysActivityCreateNestedOneWithoutUserActivitiesInput
 }
 
 export type SysUserActivityUncheckedCreateInput = {
-  id: string
+  id?: string
   userId: string
   activityId: string
   c: boolean
@@ -375,30 +379,30 @@ export type SysUserActivityUncheckedCreateInput = {
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
 export type SysUserActivityUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   c?: Prisma.BoolFieldUpdateOperationsInput | boolean
   r?: Prisma.BoolFieldUpdateOperationsInput | boolean
   u?: Prisma.BoolFieldUpdateOperationsInput | boolean
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  user?: Prisma.SysAccountUpdateOneRequiredWithoutUserActivitiesNestedInput
   activity?: Prisma.SysActivityUpdateOneRequiredWithoutUserActivitiesNestedInput
 }
 
@@ -412,16 +416,16 @@ export type SysUserActivityUncheckedUpdateInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SysUserActivityCreateManyInput = {
-  id: string
+  id?: string
   userId: string
   activityId: string
   c: boolean
@@ -429,29 +433,28 @@ export type SysUserActivityCreateManyInput = {
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
 export type SysUserActivityUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   c?: Prisma.BoolFieldUpdateOperationsInput | boolean
   r?: Prisma.BoolFieldUpdateOperationsInput | boolean
   u?: Prisma.BoolFieldUpdateOperationsInput | boolean
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -465,11 +468,11 @@ export type SysUserActivityUncheckedUpdateManyInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -481,6 +484,11 @@ export type SysUserActivityListRelationFilter = {
 
 export type SysUserActivityOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SysUserActivityUserIdActivityIdCompoundUniqueInput = {
+  userId: string
+  activityId: string
 }
 
 export type SysUserActivityCountOrderByAggregateInput = {
@@ -497,7 +505,7 @@ export type SysUserActivityCountOrderByAggregateInput = {
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
 }
 
@@ -515,7 +523,7 @@ export type SysUserActivityMaxOrderByAggregateInput = {
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
 }
 
@@ -533,8 +541,50 @@ export type SysUserActivityMinOrderByAggregateInput = {
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+}
+
+export type SysUserActivityCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.SysUserActivityCreateWithoutUserInput, Prisma.SysUserActivityUncheckedCreateWithoutUserInput> | Prisma.SysUserActivityCreateWithoutUserInput[] | Prisma.SysUserActivityUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.SysUserActivityCreateOrConnectWithoutUserInput | Prisma.SysUserActivityCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.SysUserActivityCreateManyUserInputEnvelope
+  connect?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+}
+
+export type SysUserActivityUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.SysUserActivityCreateWithoutUserInput, Prisma.SysUserActivityUncheckedCreateWithoutUserInput> | Prisma.SysUserActivityCreateWithoutUserInput[] | Prisma.SysUserActivityUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.SysUserActivityCreateOrConnectWithoutUserInput | Prisma.SysUserActivityCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.SysUserActivityCreateManyUserInputEnvelope
+  connect?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+}
+
+export type SysUserActivityUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.SysUserActivityCreateWithoutUserInput, Prisma.SysUserActivityUncheckedCreateWithoutUserInput> | Prisma.SysUserActivityCreateWithoutUserInput[] | Prisma.SysUserActivityUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.SysUserActivityCreateOrConnectWithoutUserInput | Prisma.SysUserActivityCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.SysUserActivityUpsertWithWhereUniqueWithoutUserInput | Prisma.SysUserActivityUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.SysUserActivityCreateManyUserInputEnvelope
+  set?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+  disconnect?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+  delete?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+  connect?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+  update?: Prisma.SysUserActivityUpdateWithWhereUniqueWithoutUserInput | Prisma.SysUserActivityUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.SysUserActivityUpdateManyWithWhereWithoutUserInput | Prisma.SysUserActivityUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.SysUserActivityScalarWhereInput | Prisma.SysUserActivityScalarWhereInput[]
+}
+
+export type SysUserActivityUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.SysUserActivityCreateWithoutUserInput, Prisma.SysUserActivityUncheckedCreateWithoutUserInput> | Prisma.SysUserActivityCreateWithoutUserInput[] | Prisma.SysUserActivityUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.SysUserActivityCreateOrConnectWithoutUserInput | Prisma.SysUserActivityCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.SysUserActivityUpsertWithWhereUniqueWithoutUserInput | Prisma.SysUserActivityUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.SysUserActivityCreateManyUserInputEnvelope
+  set?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+  disconnect?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+  delete?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+  connect?: Prisma.SysUserActivityWhereUniqueInput | Prisma.SysUserActivityWhereUniqueInput[]
+  update?: Prisma.SysUserActivityUpdateWithWhereUniqueWithoutUserInput | Prisma.SysUserActivityUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.SysUserActivityUpdateManyWithWhereWithoutUserInput | Prisma.SysUserActivityUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.SysUserActivityScalarWhereInput | Prisma.SysUserActivityScalarWhereInput[]
 }
 
 export type SysUserActivityCreateNestedManyWithoutActivityInput = {
@@ -579,37 +629,117 @@ export type SysUserActivityUncheckedUpdateManyWithoutActivityNestedInput = {
   deleteMany?: Prisma.SysUserActivityScalarWhereInput | Prisma.SysUserActivityScalarWhereInput[]
 }
 
-export type SysUserActivityCreateWithoutActivityInput = {
-  id: string
-  userId: string
+export type SysUserActivityCreateWithoutUserInput = {
+  id?: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+  activity: Prisma.SysActivityCreateNestedOneWithoutUserActivitiesInput
+}
+
+export type SysUserActivityUncheckedCreateWithoutUserInput = {
+  id?: string
+  activityId: string
+  c: boolean
+  r: boolean
+  u: boolean
+  d: boolean
+  description?: string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
+export type SysUserActivityCreateOrConnectWithoutUserInput = {
+  where: Prisma.SysUserActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.SysUserActivityCreateWithoutUserInput, Prisma.SysUserActivityUncheckedCreateWithoutUserInput>
+}
+
+export type SysUserActivityCreateManyUserInputEnvelope = {
+  data: Prisma.SysUserActivityCreateManyUserInput | Prisma.SysUserActivityCreateManyUserInput[]
+}
+
+export type SysUserActivityUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.SysUserActivityWhereUniqueInput
+  update: Prisma.XOR<Prisma.SysUserActivityUpdateWithoutUserInput, Prisma.SysUserActivityUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.SysUserActivityCreateWithoutUserInput, Prisma.SysUserActivityUncheckedCreateWithoutUserInput>
+}
+
+export type SysUserActivityUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.SysUserActivityWhereUniqueInput
+  data: Prisma.XOR<Prisma.SysUserActivityUpdateWithoutUserInput, Prisma.SysUserActivityUncheckedUpdateWithoutUserInput>
+}
+
+export type SysUserActivityUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.SysUserActivityScalarWhereInput
+  data: Prisma.XOR<Prisma.SysUserActivityUpdateManyMutationInput, Prisma.SysUserActivityUncheckedUpdateManyWithoutUserInput>
+}
+
+export type SysUserActivityScalarWhereInput = {
+  AND?: Prisma.SysUserActivityScalarWhereInput | Prisma.SysUserActivityScalarWhereInput[]
+  OR?: Prisma.SysUserActivityScalarWhereInput[]
+  NOT?: Prisma.SysUserActivityScalarWhereInput | Prisma.SysUserActivityScalarWhereInput[]
+  id?: Prisma.StringFilter<"SysUserActivity"> | string
+  userId?: Prisma.StringFilter<"SysUserActivity"> | string
+  activityId?: Prisma.StringFilter<"SysUserActivity"> | string
+  c?: Prisma.BoolFilter<"SysUserActivity"> | boolean
+  r?: Prisma.BoolFilter<"SysUserActivity"> | boolean
+  u?: Prisma.BoolFilter<"SysUserActivity"> | boolean
+  d?: Prisma.BoolFilter<"SysUserActivity"> | boolean
+  description?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
+  createdDate?: Prisma.DateTimeFilter<"SysUserActivity"> | Date | string
+  createdById?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
+  createdName?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
+  updatedDate?: Prisma.DateTimeNullableFilter<"SysUserActivity"> | Date | string | null
+  updatedById?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
+  updater?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
+  isDeleted?: Prisma.BoolFilter<"SysUserActivity"> | boolean
+}
+
+export type SysUserActivityCreateWithoutActivityInput = {
+  id?: string
+  c: boolean
+  r: boolean
+  u: boolean
+  d: boolean
+  description?: string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+  user: Prisma.SysAccountCreateNestedOneWithoutUserActivitiesInput
+}
+
 export type SysUserActivityUncheckedCreateWithoutActivityInput = {
-  id: string
+  id?: string
   userId: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
@@ -638,59 +768,106 @@ export type SysUserActivityUpdateManyWithWhereWithoutActivityInput = {
   data: Prisma.XOR<Prisma.SysUserActivityUpdateManyMutationInput, Prisma.SysUserActivityUncheckedUpdateManyWithoutActivityInput>
 }
 
-export type SysUserActivityScalarWhereInput = {
-  AND?: Prisma.SysUserActivityScalarWhereInput | Prisma.SysUserActivityScalarWhereInput[]
-  OR?: Prisma.SysUserActivityScalarWhereInput[]
-  NOT?: Prisma.SysUserActivityScalarWhereInput | Prisma.SysUserActivityScalarWhereInput[]
-  id?: Prisma.StringFilter<"SysUserActivity"> | string
-  userId?: Prisma.StringFilter<"SysUserActivity"> | string
-  activityId?: Prisma.StringFilter<"SysUserActivity"> | string
-  c?: Prisma.BoolFilter<"SysUserActivity"> | boolean
-  r?: Prisma.BoolFilter<"SysUserActivity"> | boolean
-  u?: Prisma.BoolFilter<"SysUserActivity"> | boolean
-  d?: Prisma.BoolFilter<"SysUserActivity"> | boolean
-  description?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
-  createdDate?: Prisma.DateTimeFilter<"SysUserActivity"> | Date | string
-  createdById?: Prisma.StringFilter<"SysUserActivity"> | string
-  createdName?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
-  updatedDate?: Prisma.DateTimeNullableFilter<"SysUserActivity"> | Date | string | null
-  updatedById?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
-  updatedName?: Prisma.StringNullableFilter<"SysUserActivity"> | string | null
-  isDeleted?: Prisma.BoolFilter<"SysUserActivity"> | boolean
-}
-
-export type SysUserActivityCreateManyActivityInput = {
-  id: string
-  userId: string
+export type SysUserActivityCreateManyUserInput = {
+  id?: string
+  activityId: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
-export type SysUserActivityUpdateWithoutActivityInput = {
+export type SysUserActivityUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   c?: Prisma.BoolFieldUpdateOperationsInput | boolean
   r?: Prisma.BoolFieldUpdateOperationsInput | boolean
   u?: Prisma.BoolFieldUpdateOperationsInput | boolean
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activity?: Prisma.SysActivityUpdateOneRequiredWithoutUserActivitiesNestedInput
+}
+
+export type SysUserActivityUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  activityId?: Prisma.StringFieldUpdateOperationsInput | string
+  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type SysUserActivityUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  activityId?: Prisma.StringFieldUpdateOperationsInput | string
+  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type SysUserActivityCreateManyActivityInput = {
+  id?: string
+  userId: string
+  c: boolean
+  r: boolean
+  u: boolean
+  d: boolean
+  description?: string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+}
+
+export type SysUserActivityUpdateWithoutActivityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  user?: Prisma.SysAccountUpdateOneRequiredWithoutUserActivitiesNestedInput
 }
 
 export type SysUserActivityUncheckedUpdateWithoutActivityInput = {
@@ -702,11 +879,11 @@ export type SysUserActivityUncheckedUpdateWithoutActivityInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -719,11 +896,11 @@ export type SysUserActivityUncheckedUpdateManyWithoutActivityInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -743,8 +920,9 @@ export type SysUserActivitySelect<ExtArgs extends runtime.Types.Extensions.Inter
   createdName?: boolean
   updatedDate?: boolean
   updatedById?: boolean
-  updatedName?: boolean
+  updater?: boolean
   isDeleted?: boolean
+  user?: boolean | Prisma.SysAccountDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.SysActivityDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sysUserActivity"]>
 
@@ -764,18 +942,20 @@ export type SysUserActivitySelectScalar = {
   createdName?: boolean
   updatedDate?: boolean
   updatedById?: boolean
-  updatedName?: boolean
+  updater?: boolean
   isDeleted?: boolean
 }
 
-export type SysUserActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "activityId" | "c" | "r" | "u" | "d" | "description" | "createdDate" | "createdById" | "createdName" | "updatedDate" | "updatedById" | "updatedName" | "isDeleted", ExtArgs["result"]["sysUserActivity"]>
+export type SysUserActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "activityId" | "c" | "r" | "u" | "d" | "description" | "createdDate" | "createdById" | "createdName" | "updatedDate" | "updatedById" | "updater" | "isDeleted", ExtArgs["result"]["sysUserActivity"]>
 export type SysUserActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.SysAccountDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.SysActivityDefaultArgs<ExtArgs>
 }
 
 export type $SysUserActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SysUserActivity"
   objects: {
+    user: Prisma.$SysAccountPayload<ExtArgs>
     activity: Prisma.$SysActivityPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -788,11 +968,11 @@ export type $SysUserActivityPayload<ExtArgs extends runtime.Types.Extensions.Int
     d: boolean
     description: string | null
     createdDate: Date
-    createdById: string
+    createdById: string | null
     createdName: string | null
     updatedDate: Date | null
     updatedById: string | null
-    updatedName: string | null
+    updater: string | null
     isDeleted: boolean
   }, ExtArgs["result"]["sysUserActivity"]>
   composites: {}
@@ -1134,6 +1314,7 @@ readonly fields: SysUserActivityFieldRefs;
  */
 export interface Prisma__SysUserActivityClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.SysAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SysAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__SysAccountClient<runtime.Types.Result.GetResult<Prisma.$SysAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   activity<T extends Prisma.SysActivityDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SysActivityDefaultArgs<ExtArgs>>): Prisma.Prisma__SysActivityClient<runtime.Types.Result.GetResult<Prisma.$SysActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1177,7 +1358,7 @@ export interface SysUserActivityFieldRefs {
   readonly createdName: Prisma.FieldRef<"SysUserActivity", 'String'>
   readonly updatedDate: Prisma.FieldRef<"SysUserActivity", 'DateTime'>
   readonly updatedById: Prisma.FieldRef<"SysUserActivity", 'String'>
-  readonly updatedName: Prisma.FieldRef<"SysUserActivity", 'String'>
+  readonly updater: Prisma.FieldRef<"SysUserActivity", 'String'>
   readonly isDeleted: Prisma.FieldRef<"SysUserActivity", 'Boolean'>
 }
     

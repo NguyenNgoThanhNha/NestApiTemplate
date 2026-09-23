@@ -1,169 +1,233 @@
+// =============================================================================
+// Schema dùng chung với template .NET (ServerApiTemplate v2) — cùng tên bảng, cột,
+// kiểu dữ liệu, khóa và index để hai stack có thể dùng chung một thiết kế DB.
+//
+// Quy ước (RULES.md §4):
+// - Bảng hệ thống `Sys_<Name>`; field camelCase trong code, cột PascalCase trong DB (@map).
+// - Mọi entity (trừ Sys_LogApi) có 7 cột BaseEntity: CreatedDate, CreatedById, CreatedName,
+//   UpdatedDate, UpdatedById, Updater, IsDeleted. KHÔNG gán tay — audit extension tự điền
+//   (src/persistence/extensions/audit.extension.ts); delete() được đổi thành xóa mềm.
+// - Index unique trên bảng có xóa mềm phải có filter `[IsDeleted] = 0` (preview partialIndexes).
+// - Thời gian lưu UTC (datetime2).
+// - Đổi schema → tạo migration mới (xem README "Migration").
+// =============================================================================
+
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["partialIndexes"]
+}
+
+/// Metadata cho audit + soft-delete extension (model nào có BaseEntity, relation nào là list).
+generator metadata {
+  provider = "node ./prisma/generators/model-metadata.js"
+  output   = "../src/generated/model-metadata.ts"
 }
 
 datasource db {
   provider = "sqlserver"
 }
 
-/// Audit fields shared by most entities (maps to .NET BaseEntity)
+/// Sys_Account — tài khoản người dùng.
 model SysAccount {
-  id               String    @id(map: "PK_Template_Sys_Account") @map("Id") @db.UniqueIdentifier
-  code             String    @map("Code") @db.VarChar(15)
-  userName         String    @map("UserName") @db.VarChar(50)
-  email            String    @map("Email") @db.VarChar(50)
-  phoneNumber      String?   @map("PhoneNumber") @db.VarChar(50)
-  password         String?   @map("Password") @db.VarChar(255)
-  firstName        String?   @map("FirstName") @db.NVarChar(100)
-  lastName         String?   @map("LastName") @db.NVarChar(100)
-  group            String?   @map("Group") @db.VarChar(50)
-  base             String?   @map("Base") @db.VarChar(15)
-  note             String?   @map("Note") @db.NVarChar(255)
-  fullNameNoAccent String?   @map("FullNameNoAccent") @db.NVarChar(255)
-  avatar           String?   @map("Avatar") @db.NVarChar(500)
-  createdDate      DateTime  @map("CreatedDate") @db.DateTime
-  createdById      String    @map("CreatedById") @db.UniqueIdentifier
-  createdName      String?   @map("CreatedName") @db.NVarChar(50)
-  updatedDate      DateTime? @map("UpdatedDate") @db.DateTime
-  updatedById      String?   @map("UpdatedById") @db.UniqueIdentifier
-  updatedName      String?   @map("Updater") @db.NVarChar(50)
-  isDeleted        Boolean   @default(false) @map("IsDeleted")
+  id                          String    @id(map: "PK_Sys_Account") @default(uuid()) @map("Id") @db.UniqueIdentifier
+  email                       String    @map("Email") @db.VarChar(256)
+  passwordHash                String    @map("PasswordHash") @db.NVarChar(256)
+  fullName                    String    @map("FullName") @db.NVarChar(100)
+  isActive                    Boolean   @default(true) @map("IsActive")
+  passwordResetTokenHash      String?   @map("PasswordResetTokenHash") @db.VarChar(64)
+  passwordResetTokenExpiresAt DateTime? @map("PasswordResetTokenExpiresAt") @db.DateTime2
 
-  devices SysDevice[]
-
-  @@unique([code, userName])
-  @@map("Template_Sys_Account")
-}
-
-model SysDevice {
-  id                 String    @id @map("Id") @db.UniqueIdentifier
-  userId             String    @map("UserId") @db.UniqueIdentifier
-  udid               String    @map("UDID") @db.VarChar(50)
-  osVersion          String?   @map("OSVersion") @db.VarChar(50)
-  osName             String?   @map("OSName") @db.VarChar(50)
-  deviceType         String?   @map("DeviceType") @db.VarChar(50)
-  deviceName         String?   @map("DeviceName") @db.VarChar(50)
-  deviceDescription  String?   @map("DeviceDescription") @db.NVarChar(255)
-  isActive           Boolean   @default(false) @map("IsActive")
-  refreshToken       String    @map("RefreshToken") @db.VarChar(1000)
-  rfTokenCreateTime  DateTime  @map("RfTokenCreateTime") @db.DateTime
-  rfTokenExpiryTime  DateTime  @map("RfTokenExpiryTime") @db.DateTime
-  rfTokenRevokedTime DateTime? @map("RfTokenRevokedTime") @db.DateTime
-  rfTokenCreatedByIp String    @map("RfTokenCreatedByIp") @db.VarChar(50)
-  rfTokenRevokedByIp String?   @map("RfTokenRevokedByIp") @db.VarChar(50)
-  createdDate        DateTime  @map("CreatedDate") @db.DateTime
-  createdById        String    @map("CreatedById") @db.UniqueIdentifier
-  createdName        String?   @map("CreatedName") @db.NVarChar(50)
-  updatedDate        DateTime? @map("UpdatedDate") @db.DateTime
-  updatedById        String?   @map("UpdatedById") @db.UniqueIdentifier
-  updatedName        String?   @map("Updater") @db.NVarChar(50)
-  isDeleted          Boolean   @default(false) @map("IsDeleted")
-
-  user SysAccount @relation(fields: [userId], references: [id])
-
-  @@unique([userId, udid])
-  @@map("Template_Sys_Device")
-}
-
-model SysActivity {
-  id              String    @id @map("Id") @db.UniqueIdentifier
-  code            String    @map("Code") @db.VarChar(15)
-  name            String    @map("Name") @db.NVarChar(255)
-  description     String?   @map("Description") @db.NVarChar(255)
-  applicationName String?   @map("ApplicationName") @db.NVarChar(50)
-  createdDate     DateTime  @map("CreatedDate") @db.DateTime
-  createdById     String    @map("CreatedById") @db.UniqueIdentifier
-  createdName     String?   @map("CreatedName") @db.NVarChar(50)
-  updatedDate     DateTime? @map("UpdatedDate") @db.DateTime
-  updatedById     String?   @map("UpdatedById") @db.UniqueIdentifier
-  updatedName     String?   @map("Updater") @db.NVarChar(50)
-  isDeleted       Boolean   @default(false) @map("IsDeleted")
-
-  roleActivities SysRoleActivity[]
-  userActivities SysUserActivity[]
-
-  @@map("Template_Sys_Activity")
-}
-
-model SysRole {
-  id          String    @id @map("Id") @db.UniqueIdentifier
-  name        String    @map("Name") @db.NVarChar(255)
-  description String?   @map("Description") @db.NVarChar(255)
-  roleType    Int?      @map("RoleType")
-  createdDate DateTime  @map("CreatedDate") @db.DateTime
-  createdById String    @map("CreatedById") @db.UniqueIdentifier
-  createdName String?   @map("CreatedName") @db.NVarChar(50)
-  updatedDate DateTime? @map("UpdatedDate") @db.DateTime
+  createdDate DateTime  @default(dbgenerated("sysutcdatetime()")) @map("CreatedDate") @db.DateTime2
+  createdById String?   @map("CreatedById") @db.UniqueIdentifier
+  createdName String?   @map("CreatedName") @db.NVarChar(100)
+  updatedDate DateTime? @map("UpdatedDate") @db.DateTime2
   updatedById String?   @map("UpdatedById") @db.UniqueIdentifier
-  updatedName String?   @map("Updater") @db.NVarChar(50)
+  updater     String?   @map("Updater") @db.NVarChar(100)
+  isDeleted   Boolean   @default(false) @map("IsDeleted")
+
+  userRoles      SysUserRole[]
+  userActivities SysUserActivity[]
+  refreshTokens  SysRefreshToken[]
+
+  @@unique([email], map: "IX_Sys_Account_Email", where: raw("[IsDeleted] = 0"))
+  @@index([createdDate], map: "IX_Sys_Account_CreatedDate")
+  @@map("Sys_Account")
+}
+
+/// Sys_Role — RoleType = 1 là Admin (toàn quyền, không sửa/xóa được).
+model SysRole {
+  id          String  @id(map: "PK_Sys_Role") @default(uuid()) @map("Id") @db.UniqueIdentifier
+  name        String  @map("Name") @db.NVarChar(100)
+  description String? @map("Description") @db.NVarChar(255)
+  roleType    Int?    @map("RoleType")
+
+  createdDate DateTime  @default(dbgenerated("sysutcdatetime()")) @map("CreatedDate") @db.DateTime2
+  createdById String?   @map("CreatedById") @db.UniqueIdentifier
+  createdName String?   @map("CreatedName") @db.NVarChar(100)
+  updatedDate DateTime? @map("UpdatedDate") @db.DateTime2
+  updatedById String?   @map("UpdatedById") @db.UniqueIdentifier
+  updater     String?   @map("Updater") @db.NVarChar(100)
   isDeleted   Boolean   @default(false) @map("IsDeleted")
 
   userRoles      SysUserRole[]
   roleActivities SysRoleActivity[]
 
-  @@map("Template_Sys_SysRole")
+  @@unique([name], map: "IX_Sys_Role_Name", where: raw("[IsDeleted] = 0"))
+  @@index([createdDate], map: "IX_Sys_Role_CreatedDate")
+  @@map("Sys_Role")
 }
 
+/// Sys_Activity — một chức năng cần phân quyền (mã khai trong ConstActivity).
+model SysActivity {
+  id              String  @id(map: "PK_Sys_Activity") @default(uuid()) @map("Id") @db.UniqueIdentifier
+  code            String  @map("Code") @db.VarChar(50)
+  name            String  @map("Name") @db.NVarChar(255)
+  description     String? @map("Description") @db.NVarChar(500)
+  applicationName String? @map("ApplicationName") @db.NVarChar(50)
+
+  createdDate DateTime  @default(dbgenerated("sysutcdatetime()")) @map("CreatedDate") @db.DateTime2
+  createdById String?   @map("CreatedById") @db.UniqueIdentifier
+  createdName String?   @map("CreatedName") @db.NVarChar(100)
+  updatedDate DateTime? @map("UpdatedDate") @db.DateTime2
+  updatedById String?   @map("UpdatedById") @db.UniqueIdentifier
+  updater     String?   @map("Updater") @db.NVarChar(100)
+  isDeleted   Boolean   @default(false) @map("IsDeleted")
+
+  roleActivities SysRoleActivity[]
+  userActivities SysUserActivity[]
+
+  @@unique([code], map: "IX_Sys_Activity_Code", where: raw("[IsDeleted] = 0"))
+  @@index([createdDate], map: "IX_Sys_Activity_CreatedDate")
+  @@map("Sys_Activity")
+}
+
+/// Sys_UserRole — user ↔ role (nhiều-nhiều).
 model SysUserRole {
-  id          String    @id @map("Id") @db.UniqueIdentifier
-  userId      String    @map("UserId") @db.UniqueIdentifier
-  roleId      String    @map("RoleId") @db.UniqueIdentifier
-  description String?   @map("Description") @db.NVarChar(255)
-  createdDate DateTime  @map("CreatedDate") @db.DateTime
-  createdById String    @map("CreatedById") @db.UniqueIdentifier
-  createdName String?   @map("CreatedName") @db.NVarChar(50)
-  updatedDate DateTime? @map("UpdatedDate") @db.DateTime
+  id          String  @id(map: "PK_Sys_UserRole") @default(uuid()) @map("Id") @db.UniqueIdentifier
+  userId      String  @map("UserId") @db.UniqueIdentifier
+  roleId      String  @map("RoleId") @db.UniqueIdentifier
+  description String? @map("Description") @db.NVarChar(255)
+
+  createdDate DateTime  @default(dbgenerated("sysutcdatetime()")) @map("CreatedDate") @db.DateTime2
+  createdById String?   @map("CreatedById") @db.UniqueIdentifier
+  createdName String?   @map("CreatedName") @db.NVarChar(100)
+  updatedDate DateTime? @map("UpdatedDate") @db.DateTime2
   updatedById String?   @map("UpdatedById") @db.UniqueIdentifier
-  updatedName String?   @map("Updater") @db.NVarChar(50)
+  updater     String?   @map("Updater") @db.NVarChar(100)
   isDeleted   Boolean   @default(false) @map("IsDeleted")
 
-  role SysRole @relation(fields: [roleId], references: [id])
+  user SysAccount @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_Sys_UserRole_Sys_Account_UserId")
+  role SysRole    @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_Sys_UserRole_Sys_Role_RoleId")
 
-  @@map("Template_Sys_UserRole")
+  @@unique([userId, roleId], map: "IX_Sys_UserRole_UserId_RoleId", where: raw("[IsDeleted] = 0"))
+  @@index([createdDate], map: "IX_Sys_UserRole_CreatedDate")
+  @@index([roleId], map: "IX_Sys_UserRole_RoleId")
+  @@map("Sys_UserRole")
 }
 
+/// Sys_RoleActivity — quyền C/R/U/D của role trên một activity.
 model SysRoleActivity {
-  id          String    @id @map("Id") @db.UniqueIdentifier
-  roleId      String    @map("RoleId") @db.UniqueIdentifier
-  activityId  String    @map("ActivityId") @db.UniqueIdentifier
-  c           Boolean   @map("C")
-  r           Boolean   @map("R")
-  u           Boolean   @map("U")
-  d           Boolean   @map("D")
-  description String?   @map("Description") @db.NVarChar(255)
-  createdDate DateTime  @map("CreatedDate") @db.DateTime
-  createdById String    @map("CreatedById") @db.UniqueIdentifier
-  createdName String?   @map("CreatedName") @db.NVarChar(50)
-  updatedDate DateTime? @map("UpdatedDate") @db.DateTime
+  id          String  @id(map: "PK_Sys_RoleActivity") @default(uuid()) @map("Id") @db.UniqueIdentifier
+  roleId      String  @map("RoleId") @db.UniqueIdentifier
+  activityId  String  @map("ActivityId") @db.UniqueIdentifier
+  c           Boolean @map("C")
+  r           Boolean @map("R")
+  u           Boolean @map("U")
+  d           Boolean @map("D")
+  description String? @map("Description") @db.NVarChar(255)
+
+  createdDate DateTime  @default(dbgenerated("sysutcdatetime()")) @map("CreatedDate") @db.DateTime2
+  createdById String?   @map("CreatedById") @db.UniqueIdentifier
+  createdName String?   @map("CreatedName") @db.NVarChar(100)
+  updatedDate DateTime? @map("UpdatedDate") @db.DateTime2
   updatedById String?   @map("UpdatedById") @db.UniqueIdentifier
-  updatedName String?   @map("Updater") @db.NVarChar(50)
+  updater     String?   @map("Updater") @db.NVarChar(100)
   isDeleted   Boolean   @default(false) @map("IsDeleted")
 
-  role     SysRole     @relation(fields: [roleId], references: [id])
-  activity SysActivity @relation(fields: [activityId], references: [id])
+  role     SysRole     @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_Sys_RoleActivity_Sys_Role_RoleId")
+  activity SysActivity @relation(fields: [activityId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_Sys_RoleActivity_Sys_Activity_ActivityId")
 
-  @@map("Template_Sys_Role_Activity")
+  @@unique([roleId, activityId], map: "IX_Sys_RoleActivity_RoleId_ActivityId", where: raw("[IsDeleted] = 0"))
+  @@index([activityId], map: "IX_Sys_RoleActivity_ActivityId")
+  @@index([createdDate], map: "IX_Sys_RoleActivity_CreatedDate")
+  @@map("Sys_RoleActivity")
 }
 
+/// Sys_UserActivity — quyền RIÊNG của một tài khoản (cộng thêm vào quyền từ role).
 model SysUserActivity {
-  id          String    @id @map("Id") @db.UniqueIdentifier
-  userId      String    @map("UserId") @db.UniqueIdentifier
-  activityId  String    @map("ActivityId") @db.UniqueIdentifier
-  c           Boolean   @map("C")
-  r           Boolean   @map("R")
-  u           Boolean   @map("U")
-  d           Boolean   @map("D")
-  description String?   @map("Description") @db.NVarChar(255)
-  createdDate DateTime  @map("CreatedDate") @db.DateTime
-  createdById String    @map("CreatedById") @db.UniqueIdentifier
-  createdName String?   @map("CreatedName") @db.NVarChar(50)
-  updatedDate DateTime? @map("UpdatedDate") @db.DateTime
+  id          String  @id(map: "PK_Sys_UserActivity") @default(uuid()) @map("Id") @db.UniqueIdentifier
+  userId      String  @map("UserId") @db.UniqueIdentifier
+  activityId  String  @map("ActivityId") @db.UniqueIdentifier
+  c           Boolean @map("C")
+  r           Boolean @map("R")
+  u           Boolean @map("U")
+  d           Boolean @map("D")
+  description String? @map("Description") @db.NVarChar(255)
+
+  createdDate DateTime  @default(dbgenerated("sysutcdatetime()")) @map("CreatedDate") @db.DateTime2
+  createdById String?   @map("CreatedById") @db.UniqueIdentifier
+  createdName String?   @map("CreatedName") @db.NVarChar(100)
+  updatedDate DateTime? @map("UpdatedDate") @db.DateTime2
   updatedById String?   @map("UpdatedById") @db.UniqueIdentifier
-  updatedName String?   @map("Updater") @db.NVarChar(50)
+  updater     String?   @map("Updater") @db.NVarChar(100)
   isDeleted   Boolean   @default(false) @map("IsDeleted")
 
-  activity SysActivity @relation(fields: [activityId], references: [id])
+  user     SysAccount  @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_Sys_UserActivity_Sys_Account_UserId")
+  activity SysActivity @relation(fields: [activityId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_Sys_UserActivity_Sys_Activity_ActivityId")
 
-  @@map("Template_Sys_User_Activity")
+  @@unique([userId, activityId], map: "IX_Sys_UserActivity_UserId_ActivityId", where: raw("[IsDeleted] = 0"))
+  @@index([activityId], map: "IX_Sys_UserActivity_ActivityId")
+  @@index([createdDate], map: "IX_Sys_UserActivity_CreatedDate")
+  @@map("Sys_UserActivity")
+}
+
+/// Sys_RefreshToken — chỉ lưu hash SHA-256 (hex HOA, giống Convert.ToHexString của .NET).
+model SysRefreshToken {
+  id                  String    @id(map: "PK_Sys_RefreshToken") @default(uuid()) @map("Id") @db.UniqueIdentifier
+  userId              String    @map("UserId") @db.UniqueIdentifier
+  tokenHash           String    @map("TokenHash") @db.VarChar(64)
+  expiresAt           DateTime  @map("ExpiresAt") @db.DateTime2
+  revokedAt           DateTime? @map("RevokedAt") @db.DateTime2
+  replacedByTokenHash String?   @map("ReplacedByTokenHash") @db.VarChar(64)
+
+  createdDate DateTime  @default(dbgenerated("sysutcdatetime()")) @map("CreatedDate") @db.DateTime2
+  createdById String?   @map("CreatedById") @db.UniqueIdentifier
+  createdName String?   @map("CreatedName") @db.NVarChar(100)
+  updatedDate DateTime? @map("UpdatedDate") @db.DateTime2
+  updatedById String?   @map("UpdatedById") @db.UniqueIdentifier
+  updater     String?   @map("Updater") @db.NVarChar(100)
+  isDeleted   Boolean   @default(false) @map("IsDeleted")
+
+  user SysAccount @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "FK_Sys_RefreshToken_Sys_Account_UserId")
+
+  @@unique([tokenHash], map: "IX_Sys_RefreshToken_TokenHash")
+  @@index([createdDate], map: "IX_Sys_RefreshToken_CreatedDate")
+  @@index([userId], map: "IX_Sys_RefreshToken_UserId")
+  @@map("Sys_RefreshToken")
+}
+
+/// Sys_LogApi — log request/response API để debug. Chỉ thêm, không sửa, không xóa mềm
+/// (không có cột BaseEntity); job dọn dẹp xóa cứng theo ApiLogging retentionDays.
+model SysLogApi {
+  id          BigInt   @id(map: "PK_Sys_LogApi") @default(autoincrement()) @map("Id")
+  module      String   @map("Module") @db.NVarChar(100)
+  traceId     String   @map("TraceId") @db.VarChar(100)
+  ip          String?  @map("Ip") @db.VarChar(50)
+  userId      String?  @map("UserId") @db.UniqueIdentifier
+  userName    String?  @map("UserName") @db.NVarChar(256)
+  method      String   @map("Method") @db.VarChar(10)
+  url         String   @map("Url") @db.NVarChar(1000)
+  statusCode  Int      @map("StatusCode")
+  durationMs  BigInt   @map("DurationMs")
+  request     String?  @map("Request") @db.NVarChar(Max)
+  response    String?  @map("Response") @db.NVarChar(Max)
+  userAgent   String?  @map("UserAgent") @db.NVarChar(500)
+  createdDate DateTime @map("CreatedDate") @db.DateTime2
+
+  @@index([createdDate], map: "IX_Sys_LogApi_CreatedDate")
+  @@index([statusCode, createdDate], map: "IX_Sys_LogApi_StatusCode_CreatedDate")
+  @@index([traceId], map: "IX_Sys_LogApi_TraceId")
+  @@index([userId, createdDate], map: "IX_Sys_LogApi_UserId_CreatedDate")
+  @@map("Sys_LogApi")
 }

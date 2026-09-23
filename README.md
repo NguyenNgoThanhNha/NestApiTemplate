@@ -1,397 +1,137 @@
-# Nest API Template
+# NestApiTemplate (v2 — chuẩn thống nhất với .NET)
 
-Template REST API xây dựng bằng **NestJS 10**, port từ **ServerApiTemplate** (.NET). Dự án dùng **Prisma** kết nối **SQL Server**, pattern **Unit of Work**, JWT auth, Swagger và upload file lên **Azure Blob Storage**.
+Template NestJS dùng chung cho các dự án backend Node. Bản v2 theo **cùng chuẩn** với template .NET `Projects/Backend_Api_Template`:
+cùng thiết kế DB (bảng `Sys_*`, cột, index), cùng API (route, JSON, ProblemDetails), cùng quy tắc phân quyền và log API —
+FE và DB dùng chung được cho cả hai stack.
 
-## Yêu cầu
+- 📐 **Luật bắt buộc:** [RULES.md](RULES.md) (cùng số mục với RULES.md của .NET)
+- 📘 **Giải thích chi tiết:** `Roadmap/projects/00-Chuan-Backend-DotNet.md`
+- 🗃️ **Template cũ (v1)** nằm trên nhánh `v1-legacy` (TypeORM, device, Azure Blob, OneSignal…).
 
-| Thành phần | Phiên bản / ghi chú |
-|------------|---------------------|
-| Node.js | 18 trở lên |
-| npm | 9+ (hoặc tương đương) |
-| SQL Server | Schema bảng `Template_Sys_*` (dùng chung với template .NET) |
-| Azure Blob | Tùy chọn — chỉ cần khi dùng upload file |
+## Có sẵn gì
 
-## Cài đặt
+| Nhóm | Nội dung |
+|---|---|
+| Kiến trúc | `domain / persistence / application / infrastructure / api` · NestJS 11 · `@nestjs/cqrs` (Command/Query + Handler) · `class-validator` + ValidationPipe toàn cục |
+| Dữ liệu | Prisma 7 + SQL Server · `IUnitOfWork` (`repository('sysRole')`, `executeInTransaction`, `executeStoredProcedureGetMultiTables` + `toSimpleRead().tryRead<T>()`) · **audit + xóa mềm tự động** (Prisma extension) · Prisma migrations · kết nối **Windows Authentication** (ODBC) hoặc SQL login (TCP) |
+| Auth | JWT HS256 (15') chỉ chứa `sub/email/name` · refresh token rotation + phát hiện dùng lại · quên/đặt lại mật khẩu (token SHA-256) · rate limit `auth/*` (@nestjs/throttler) · mật khẩu PBKDF2 **tương thích ASP.NET Core Identity** |
+| Phân quyền | 6 bảng `Sys_Account, Sys_Role, Sys_Activity, Sys_UserRole, Sys_RoleActivity, Sys_UserActivity` · theo role **và** theo từng tài khoản (C/R/U/D) · `@HasPermission` · cache có invalidate · API quản trị đầy đủ |
+| Log & debug | nestjs-pino (JSON, `traceId` + `userId` mỗi dòng) · **log API request/response vào `Sys_LogApi`** (hàng đợi + ghi theo lô 2s, che mật khẩu/token, cắt body, dọn theo `retentionDays`, tra theo `traceId`) · `LoggingHttpClient` cho lời gọi ra ngoài |
+| Lỗi | RFC 9457 ProblemDetails (`application/problem+json`, `traceId`, `errors` key camelCase) |
+| Khác | Swagger `/swagger` (JWT) · `/health` · CORS theo config · JSON camelCase, enum string, ngày UTC có `Z` |
+| Test | Jest unit (`InMemoryUnitOfWork` chạy qua cùng audit/soft-delete logic) · e2e supertest trên SQL Server thật (DB tạo + xóa mỗi lần chạy) |
+
+## Cấu trúc
+
+```text
+prisma/
+  schema.prisma                 # Sys_* (giống hệt .NET), index unique có filter [IsDeleted] = 0
+  migrations/                   # Prisma migrations (migration.sql)
+  generators/model-metadata.js  # sinh src/generated/model-metadata.ts cho audit/soft-delete extension
+src/
+  domain/                       # TS thuần: constants (ConstActivity, ConstRole, ConstMessage...), enums, errors, *.rules.ts, Clock
+  persistence/                  # PrismaService, extensions (audit + soft delete), adapter SQL Server, migration runner
+  application/
+    common/                     # interfaces (IUnitOfWork, ICurrentUser, IPermissionService...), exceptions, models (PagedQuery/PagedResult, DataSet), security
+    features/v1/<feature>/      # commands/ queries/ dtos/ services/ + index.ts
+  infrastructure/               # unit-of-work, security (JWT, hasher, PermissionService), logging (queue/writer/cleanup/sanitizer, http client), seed, storage, email, health
+  api/                          # controllers/v1, guards (JwtAuthGuard, PermissionGuard), decorators (@HasPermission, @Public, @CurrentUser), filters (ProblemDetails), middleware (API logging), pipes, configure-app.ts
+  config/                       # cấu hình có kiểu (≈ IOptions): app, database, jwt, apiLogging, security
+  main.ts, app.module.ts
+scripts/                        # migrate-deploy.ts, seed.ts
+test/unit, test/e2e
+```
+
+## Tạo dự án mới từ template
+
+1. Copy repo (clone rồi xóa `.git`, hoặc tải ZIP).
+2. Đổi tên: `package.json` → `name`; `ConstActivity.applicationName`; `API_LOGGING_MODULE`, `JWT_ISSUER/AUDIENCE`, tên DB trong `.env.example`; tiêu đề Swagger trong `src/api/configure-app.ts`.
+3. Xóa `prisma/migrations/*` (giữ `migration_lock.toml`) và tạo lại migration đầu tiên (mục **Migration**).
+4. `cp .env.example .env`, sửa `DATABASE_URL`, `SEED_ADMIN_*`, `JWT_KEY`.
+5. Viết nghiệp vụ theo mục **"Thêm một feature mới"** trong [RULES.md](RULES.md).
+
+## Chạy
+
+Yêu cầu: Node ≥ 20 (đã thử Node 24), SQL Server. Với Windows Authentication cần **ODBC Driver 17/18 for SQL Server** (driver `msnodesqlv8` là optionalDependency, có sẵn bản build Windows/Linux x64).
 
 ```bash
-# Clone / mở thư mục dự án
-cd nest-api-template
-
-# Sao chép biến môi trường
+npm install
 cp .env.example .env
-
-# Chỉnh .env: DATABASE_URL, JWT_KEY, Azure Blob (nếu upload)
-npm install
-
-# Sinh Prisma Client (bắt buộc trước khi chạy)
-npm run prisma:generate
+npm run start:dev          # hoặc: npm run build && npm run start:prod
 ```
 
-> Dự án dùng **Prisma 7**. Connection string đặt trong `.env` và [`prisma.config.ts`](prisma.config.ts) (không còn `url` trong `schema.prisma`). Runtime dùng `@prisma/adapter-mssql`.
+Swagger: http://localhost:3000/swagger. Môi trường development (`DATABASE_MIGRATE_ON_STARTUP` / `DATABASE_SEED_ON_STARTUP` = true) tự **tạo DB + áp migration + seed**: activity, role Admin/User, tài khoản `admin@local.dev` / `Admin@123`. Production: tắt hai biến đó, chạy migration trong pipeline CD.
 
-## Chạy dự án
+### Kết nối database
 
-| Lệnh | Mô tả |
-|------|--------|
-| `npm run start:dev` | Chạy development (watch mode) |
-| `npm run start` | Chạy một lần (không watch) |
-| `npm run start:debug` | Chạy kèm Node inspector |
-| `npm run build` | Build ra thư mục `dist/` |
-| `npm run start:prod` | Chạy bản build: `node dist/main` |
+`DATABASE_URL` nhận 2 dạng (xem `src/persistence/connection-string.ts`):
 
-Sau khi chạy thành công:
+| Dạng | Ví dụ | Driver |
+|---|---|---|
+| ODBC — **Windows Authentication** (máy dev, giống `Trusted_Connection=True` của .NET) | `Driver={ODBC Driver 18 for SQL Server};Server=.\MSSQLSERVER01;Database=NestApiTemplateDb;Trusted_Connection=yes;TrustServerCertificate=yes` | `mssql/msnodesqlv8` |
+| Prisma/JDBC — TCP + SQL login (server, Docker, CI) | `sqlserver://localhost:1433;database=NestApiTemplateDb;user=sa;password=...;trustServerCertificate=true` | `tedious` (`@prisma/adapter-mssql`) |
 
-- **API:** `http://localhost:3000` (port lấy từ `PORT` trong `.env`)
-- **Swagger UI:** `http://localhost:3000/swagger`
+Cả hai đều chạy qua `@prisma/adapter-mssql` chính thức (`SqlServerAdapterFactory` chỉ thay pool khi là ODBC).
 
-### Kiểm thử & chất lượng code
+### Migration
+
+- **Áp migration:** `npm run db:migrate:deploy` — tạo DB nếu chưa có, áp `prisma/migrations/*/migration.sql`, ghi `_prisma_migrations` đúng định dạng Prisma (tương đương `prisma migrate deploy`, chạy được với Windows auth). Với chuỗi `sqlserver://` có thể dùng thẳng `npx prisma migrate deploy`.
+- **Tạo migration mới** (sau khi sửa `schema.prisma`):
+  - Có SQL Server qua TCP + SQL login (Docker, server dev): đặt `PRISMA_MIGRATE_URL` (và `PRISMA_SHADOW_DATABASE_URL`) rồi `npx prisma migrate dev --name <ten>`.
+  - Chỉ có Windows auth (Prisma CLI không hỗ trợ): sinh SQL bằng diff giữa schema cũ và mới, rồi áp bằng runner:
+    ```bash
+    git show HEAD:prisma/schema.prisma > .schema.old.prisma
+    mkdir prisma/migrations/<yyyyMMddHHmmss>_<ten>
+    npx prisma migrate diff --from-schema .schema.old.prisma --to-schema prisma/schema.prisma --script -o prisma/migrations/<yyyyMMddHHmmss>_<ten>/migration.sql
+    npm run db:migrate:deploy
+    ```
+- `npm run db:seed` — seed lại (idempotent).
+
+## Test
 
 ```bash
-npm run test          # Unit test (Jest)
-npm run test:watch    # Unit test watch mode
-npm run test:cov      # Coverage
-npm run test:e2e      # E2E test
-npm run lint          # ESLint
-npm run format        # Prettier
+npm test                   # unit (không cần DB)
+npm run test:e2e           # e2e: tạo DB NestApiTemplateTest_<timestamp> trên server của DATABASE_URL (hoặc TEST_DATABASE_URL), áp migration, chạy, rồi xóa DB
+npm run lint
 ```
 
-## Biến môi trường
+## API có sẵn
 
-File mẫu: [`.env.example`](.env.example). Cấu hình được map trong [`src/config/configuration.ts`](src/config/configuration.ts).
-
-| Biến | Mô tả |
-|------|--------|
-| `PORT` | Cổng HTTP (mặc định `3000`) |
-| `JWT_ISSUER` | Issuer JWT |
-| `JWT_AUDIENCE` | Audience JWT |
-| `JWT_KEY` | Secret ký JWT |
-| `DATABASE_URL` | Connection string SQL Server cho Prisma |
-| `SMS_TOKEN`, `SMS_SERVICE_URL` | SMS / OTP (stub) |
-| `ENABLE_MICROSOFT_CHECK_JWT` | Bật kiểm tra JWT Microsoft (`true` / `false`) |
-| `AZURE_BLOB_CONNECTION` | Connection string Azure Storage |
-| `AZURE_BLOB_CONTAINER_NAME` | Tên container |
-| `AZURE_BLOB_ROOT_FOLDER` | Thư mục gốc upload (mặc định `uploads`) |
-| `MS_REDIRECT_URI` | Redirect URI OAuth Microsoft |
-| `MS_GRAPH_CLIENT_ID`, `MS_GRAPH_TENANT_ID`, `MS_GRAPH_CLIENT_SECRET`, `MS_GRAPH_SCOPE` | Microsoft Graph |
-
-**Ví dụ `DATABASE_URL` (Prisma 7 / JDBC):**
-
-```
-DATABASE_URL="sqlserver://localhost:1433;database=ApiTemplate;user=sa;password=YourPassword;encrypt=true;trustServerCertificate=true"
+```text
+POST /api/v1/auth/register | login | refresh           → AuthResponse { accessToken, refreshToken, accessTokenExpiresAt, user }
+POST /api/v1/auth/logout | forgot-password | reset-password  → 204
+GET  /api/v1/auth/me                                   → CurrentUserDto { id, email, fullName, isAdmin, roles, permissions: [{code,c,r,u,d}] }
+GET  /api/v1/activities                                [ROLE:R | USER:R]
+GET  /api/v1/roles                                     [ROLE:R | USER:R]
+POST /api/v1/roles                                     [ROLE:C] → 201 + Location
+GET|PUT|DELETE /api/v1/roles/{id}                      [ROLE:R/U/D] (DELETE → 204)
+GET  /api/v1/users?search=&roleId=&page=&pageSize=     [USER:R] → { items, totalCount, page, pageSize }
+PATCH /api/v1/users/{id}          { isActive }         [USER:U]
+PUT  /api/v1/users/{id}/roles     { roleIds: [] }      [USER:U]
+GET|PUT /api/v1/users/{id}/permissions                 [USER:R/U] (quyền riêng từng tài khoản)
+GET  /api/v1/api-logs?traceId=&userId=&url=&method=&statusCode=&from=&to=&page=&pageSize=   [API_LOG:R]
+GET  /api/v1/api-logs/{id}                             [API_LOG:R] (có request/response đã che field nhạy cảm)
+GET  /health                                           → text/plain Healthy
 ```
 
-Không dùng chuỗi ADO kiểu `Server=...;Database=...` — phải đổi sang định dạng `sqlserver://` ở trên.
-
-## Cấu trúc thư mục
-
-```
-nest-api-template/
-├── prisma.config.ts           # URL DB cho CLI (migrate, generate, studio)
-├── prisma/
-│   └── schema.prisma          # Model Prisma ↔ bảng Template_Sys_*
-│   # Client sinh ra: src/generated/prisma/
-├── src/
-│   ├── main.ts                # Bootstrap: CORS, pipes, guards, Swagger
-│   ├── app.module.ts          # Root module
-│   ├── config/
-│   │   └── configuration.ts   # Map biến môi trường → ConfigService
-│   ├── infrastructure/        # Tầng hạ tầng (DB, UoW)
-│   │   ├── infrastructure.module.ts
-│   │   ├── prisma/
-│   │   │   └── prisma.service.ts
-│   │   └── persistence/
-│   │       ├── persistence.module.ts
-│   │       └── unit-of-work/
-│   │           ├── unit-of-work.interface.ts
-│   │           └── unit-of-work.service.ts
-│   ├── modules/               # Feature modules (đang dùng)
-│   │   ├── auth/              # JWT, Passport strategy, AuthService
-│   │   ├── users/             # UserController + UsersService
-│   │   ├── permission/        # RBAC: role, activity, mapping
-│   │   └── file/              # Upload Azure Blob
-│   └── shared/                # Cross-cutting (decorators, filters, utils)
-│       ├── constants/
-│       ├── decorators/        # @Public(), @CurrentUser()
-│       ├── exceptions/
-│       ├── filters/           # HttpExceptionFilter
-│       ├── interceptors/      # ResponseInterceptor (envelope API)
-│       ├── models/
-│       └── utils/
-├── test/                      # E2E tests
-├── .env.example
-├── nest-cli.json
-├── package.json
-└── tsconfig.json
-```
-
-> **Lưu ý:** Trong `src/` còn các thư mục cũ (`auth/`, `users/`, `permission/`, `common/`, `database/`) từ phiên bản TypeORM trước đó. Ứng dụng **chỉ import** code dưới `src/modules/`, `src/infrastructure/`, `src/shared/`, `src/config/`.
-
-## Kiến trúc
-
-```mermaid
-flowchart TB
-  Client[Client / Mobile App]
-  Main[main.ts]
-  Modules[modules/*]
-  Shared[shared/*]
-  Infra[infrastructure]
-  Prisma[Prisma → SQL Server]
-  Azure[Azure Blob Storage]
-
-  Client --> Main
-  Main --> Modules
-  Main --> Shared
-  Modules --> Infra
-  Modules --> Shared
-  Infra --> Prisma
-  Modules --> Azure
-```
-
-| Lớp | Vị trí | Trách nhiệm |
-|-----|--------|-------------|
-| **Presentation** | `modules/*/controllers` | HTTP routes, Swagger, validation DTO |
-| **Application** | `modules/*/services` | Nghiệp vụ, gọi UnitOfWork / external services |
-| **Infrastructure** | `infrastructure/` | Prisma client, Unit of Work, transaction |
-| **Shared** | `shared/` | Guard, filter, interceptor, response envelope, decorators |
-| **Config** | `config/` + `.env` | Cấu hình ứng dụng |
-
-### Unit of Work
-
-[`UnitOfWork`](src/infrastructure/persistence/unit-of-work/unit-of-work.service.ts) bọc `PrismaService`, expose repository theo tên bảng (`sysAccount`, `sysDevice`, `sysRole`, …) và hỗ trợ `executeInTransaction()` cho giao dịch.
-
-### Xác thực (JWT) và workflow 401
-
-#### Đăng ký toàn cục
-
-Trong [`main.ts`](src/main.ts), mọi route **mặc định yêu cầu JWT**, trừ khi gắn `@Public()`:
-
-```typescript
-app.useGlobalGuards(new JwtAuthGuard(app.get(Reflector)));
-```
-
-#### Luồng xử lý request
-
-```mermaid
-sequenceDiagram
-    participant Client
-    participant Guard as JwtAuthGuard
-    participant Passport as JwtStrategy
-    participant Controller
-    participant Filter as HttpExceptionFilter
-
-    Client->>Guard: Request (+ Authorization Bearer hoặc không)
-    alt Route có @Public()
-        Guard->>Controller: Cho qua, không check JWT
-    else Route protected
-        Guard->>Passport: AuthGuard jwt
-        alt Thiếu token / sai / hết hạn
-            Passport->>Filter: UnauthorizedException 401
-            Filter->>Client: HTTP 200 + JSON StatusCode 401
-        else Token hợp lệ
-            Passport->>Passport: validate payload
-            Passport->>Controller: request.user
-        end
-    end
-    Controller->>Client: HTTP 200 + StatusCode 200 + Data
-```
-
-#### Các file liên quan
-
-| File | Vai trò |
-|------|---------|
-| [`jwt-auth.guard.ts`](src/modules/auth/guards/jwt-auth.guard.ts) | Đọc `@Public()`; nếu không public → gọi Passport `jwt` |
-| [`jwt.strategy.ts`](src/modules/auth/strategies/jwt.strategy.ts) | Lấy token từ `Authorization: Bearer`, verify HS512 / issuer / audience |
-| [`public.decorator.ts`](src/shared/decorators/public.decorator.ts) | `@Public()` — bỏ qua guard (login, refresh, …) |
-| [`current-user.decorator.ts`](src/shared/decorators/current-user.decorator.ts) | `@CurrentUser()` — lấy user sau khi pass guard |
-| [`http-exception.filter.ts`](src/shared/filters/http-exception.filter.ts) | Bắt lỗi (kể cả 401) → envelope JSON |
-
-#### Route public vs protected
-
-```typescript
-@Public()
-@Post('login')
-signIn() { ... }   // Không cần Bearer token
-
-@Get('get-users')
-getUsers(@CurrentUser() user) { ... }   // Bắt buộc Bearer token
-```
-
-#### 401 được “bắt” ở đâu?
-
-1. **Phát sinh:** `JwtAuthGuard` → Passport → ném `UnauthorizedException` (status nội bộ **401**) khi:
-   - Không có header `Authorization: Bearer`
-   - Token hết hạn, sai secret, sai issuer/audience
-   - Token không đúng định dạng
-
-2. **Format response:** [`HttpExceptionFilter`](src/shared/filters/http-exception.filter.ts) đọc `exception.getStatus()` (= 401) nhưng trả **HTTP 200** với body envelope (giống template .NET):
+Lỗi luôn là `application/problem+json`:
 
 ```json
-{
-  "StatusCode": 401,
-  "Message": "Unauthorized",
-  "Data": null,
-  "TotalRecord": 0
-}
+{ "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1", "title": "Dữ liệu không hợp lệ", "status": 400,
+  "detail": "Dữ liệu không hợp lệ.", "instance": "/api/v1/auth/register",
+  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00",
+  "errors": { "email": ["email must be an email"], "password": ["Mật khẩu tối thiểu 8 ký tự."] } }
 ```
 
-> Client cần kiểm tra field **`StatusCode`** trong body, không chỉ HTTP status.
+Debug: lấy `traceId` → `GET /api/v1/api-logs?traceId=...` → xem request/response → tìm `traceId` trong log ứng dụng.
 
-#### Thứ tự pipeline Nest
+## Audit + xóa mềm hoạt động thế nào
 
-```
-Request → CORS → ValidationPipe → JwtAuthGuard → Controller
-                                        ↓ (lỗi)
-                              HttpExceptionFilter
-```
+`src/persistence/extensions/audit-soft-delete.extension.ts` (≈ `AuditSaveChangesInterceptor` + global query filter của EF):
 
-`ResponseInterceptor` chỉ bọc response **thành công**; lỗi auth không đi qua interceptor.
-
-#### Swagger
-
-- **Bearer Auth** — nhập JWT sau khi `POST /api/user/login`
-- Header **`x_device_udid`** — bắt buộc cho login / refresh (xem bảng header bên dưới)
-
-#### So sánh với .NET template
-
-| .NET | NestJS |
-|------|--------|
-| `JwtMiddleware` + `RequireAuthorization()` | `JwtAuthGuard` global |
-| `[AllowAnonymous]` | `@Public()` |
-| `ErrorHandlerMiddleware` + `BaseResponse` | `HttpExceptionFilter` + `StatusCode` trong body |
-
-## API endpoints
-
-| Module | Base route | Ví dụ |
-|--------|------------|-------|
-| User | `api/user` | `POST login`, `POST refresh-access-token`, `GET get-users` |
-| File | `api/file` | `POST upload-files` |
-| SysActivities | `api/sysactivities` | `POST create-activity`, `GET get-activities` |
-| SysRoles | `api/sysroles` | CRUD vai trò |
-| SysUserRoles | `api/sysuserroles` | Gán user ↔ role |
-| SysRoleActivities | `api/sysroleactivities` | Quyền CRUD theo role |
-| SysUserActivities | `api/sysuseractivities` | Quyền CRUD theo user |
-
-Chi tiết đầy đủ: mở Swagger sau khi chạy `npm run start:dev`.
-
-## Định dạng response
-
-Mọi response thành công được bọc bởi [`ResponseInterceptor`](src/shared/interceptors/response.interceptor.ts):
-
-```json
-{
-  "StatusCode": 200,
-  "Message": "Success",
-  "TotalRecord": 0,
-  "Data": {}
-}
-```
-
-Lỗi xử lý qua [`HttpExceptionFilter`](src/shared/filters/http-exception.filter.ts) với cùng envelope (HTTP status luôn **200**; mã lỗi nằm ở `StatusCode` — ví dụ **401** Unauthorized, **404** Not Found, **400** Bad Request).
-
-## Header thiết bị (login / refresh)
-
-Client gửi các header tương ứng hằng số trong [`api-resource.constant.ts`](src/shared/constants/api-resource.constant.ts):
-
-| Header | Mô tả |
-|--------|--------|
-| `x_device_udid` | **Bắt buộc** — UDID thiết bị |
-| `x_device_name` | Tên thiết bị |
-| `x_device_os` | Hệ điều hành |
-| `x_device_platform` | Phiên bản OS / platform |
-| `x_app_name`, `x_app_version`, … | Metadata ứng dụng |
-
-## Database (Prisma 7)
-
-- Schema: [`prisma/schema.prisma`](prisma/schema.prisma) — `datasource` không chứa `url`
-- Config CLI: [`prisma.config.ts`](prisma.config.ts) — `DATABASE_URL` cho migrate / generate
-- Runtime: [`PrismaService`](src/infrastructure/prisma/prisma.service.ts) + `@prisma/adapter-mssql`
-- Client generated: `src/generated/prisma/` (chạy `npm run prisma:generate`, tự chạy trước `npm run build` qua `prebuild`)
-- **Không** dùng `prisma db push` tự ý trên **DB production** — schema khớp với migration EF Core của template .NET.
-
-### Chuẩn bị
-
-Đảm bảo file `.env` có `DATABASE_URL` đúng định dạng Prisma (không dùng chuỗi ADO `Server=...;Database=...`):
-
-```env
-DATABASE_URL="sqlserver://localhost:1433;database=ApiTemplate;user=sa;password=YourPassword;encrypt=true;trustServerCertificate=true"
-```
-
-```bash
-npm install
-```
-
-### Sync schema xuống SQL Server
-
-| Tình huống | Lệnh |
-|------------|------|
-| DB **mới** / dev, chưa có bảng `Template_Sys_*` | `npx prisma db push` |
-| DB mới, muốn có file migration | `npx prisma migrate dev --name init` |
-| DB **đã có** từ .NET (EF đã tạo bảng), schema khớp | Chỉ `npx prisma generate` |
-| Sau khi sửa `schema.prisma` | `npx prisma generate` (+ `db push` hoặc `migrate dev` nếu đổi cấu trúc bảng) |
-
-**DB mới — đẩy schema tạo/cập nhật bảng:**
-
-```bash
-npx prisma db push
-```
-
-**DB mới — dùng migration (có lịch sử trong `prisma/migrations/`):**
-
-```bash
-npx prisma migrate dev --name init
-```
-
-**DB đã có sẵn từ template .NET** — không cần `db push`, chỉ sinh client:
-
-```bash
-npx prisma generate
-npm run start:dev
-```
-
-**Tạo DB từ template .NET (nếu dùng EF Core migration):**
-
-```bash
-cd ../Backend_Api_Template
-dotnet ef database update
-cd ../NestApiTemplate
-npx prisma generate
-```
-
-### Lệnh Prisma thường dùng
-
-```bash
-npm run prisma:generate   # Sinh Prisma Client (src/generated/prisma)
-npx prisma generate       # Tương đương
-npm run prisma:studio     # GUI xem/sửa dữ liệu → http://localhost:5555
-npx prisma db push        # Sync schema → DB (dev)
-npx prisma migrate dev    # Tạo + apply migration (dev)
-```
-
-> **Lưu ý:** SQL Server phải đang chạy; database `ApiTemplate` nên tồn tại (hoặc user có quyền tạo DB). Port trong `DATABASE_URL` phải khớp instance SQL của bạn (ví dụ `1433` hoặc `1436`).
-
-## Tính năng chưa hoàn thiện (template)
-
-- `login-otp`, SMS: stub trong `AuthService`
-- `login-microsoft-token`, Google: stub / cần tích hợp Graph
-- `UsersService` — `create` / `update` / `delete`: placeholder
-- User CRUD đầy đủ: bổ sung logic tương tự DomainService .NET
-
-## Đổi tên dự án
-
-1. Đổi tên thư mục và field `name` trong `package.json`
-2. Cập nhật title Swagger trong [`src/main.ts`](src/main.ts)
-3. Chỉnh `.env` và connection string database
-
-## So sánh với template .NET
-
-| ASP.NET Core | NestJS (dự án này) |
-|--------------|-------------------|
-| Controllers | `src/modules/*/controllers` |
-| Domain services | `src/modules/*/services` |
-| Infrastructure / UoW | `src/infrastructure/persistence` |
-| Entity / EF Core | `prisma/schema.prisma` |
-| CommonLibrary | `src/shared` |
-| `appsettings.json` | `.env` + `configuration.ts` |
-| JWT Middleware | `JwtAuthGuard` + `JwtStrategy` |
-| Error middleware | `HttpExceptionFilter` |
-| FluentValidation | `class-validator` + `ValidationPipe` |
+- `create` / `createMany` / nested create: điền `CreatedDate` (UTC từ `Clock`), `CreatedById`, `CreatedName` từ user của request (nestjs-cls, JwtAuthGuard gán) nếu chưa có.
+- `update` / `updateMany` / `upsert` / nested update: luôn ghi `UpdatedDate`, `UpdatedById`, `Updater`.
+- `delete` / `deleteMany` (kể cả nested) trên model có `IsDeleted` → `update` `IsDeleted = true` + `Updated*`.
+- `find*` / `count` / `aggregate` / `groupBy` / `update*`: tự thêm `isDeleted: false`, kể cả relation filter (`some/every/none/is`) và relation to-many trong `include` / `select` / `_count`. Ghi rõ `isDeleted` trong `where` để đọc bản ghi đã xóa (≈ `IgnoreQueryFilters`).
+- Model nào có cột BaseEntity / relation nào là list được lấy từ `src/generated/model-metadata.ts` (sinh bởi generator nhỏ khi `prisma generate`).
+- Không áp dụng cho `$queryRaw` / stored procedure.

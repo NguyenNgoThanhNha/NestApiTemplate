@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.8.0
- * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
+ * Prisma Client JS version: 7.10.0
+ * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.8.0",
-  engine: "3c6e192761c0362d496ed980de936e2f3cebcd3a"
+  client: "7.10.0",
+  engine: "0edf323efd1d98336f3f0a68684b56f689b900d3"
 }
 
 /**
@@ -156,6 +156,19 @@ export type Subset<T, U> = {
 };
 
 /**
+ * Resolved type of the argument passed to the `PrismaClient` constructor.
+ *
+ * When called without a narrower options type (the common case), this resolves
+ * to `PrismaClientOptions` directly, which produces a clear TypeScript error
+ * message (`not assignable to parameter of type 'PrismaClientOptions'`) when
+ * the argument is missing or incomplete. When the user supplies a narrower
+ * options type (e.g. via a literal), it falls back to `Subset` to keep
+ * filtering out unknown properties.
+ */
+export type PrismaClientConstructorArgs<Options extends PrismaClientOptions> =
+  [PrismaClientOptions] extends [Options] ? PrismaClientOptions : Subset<Options, PrismaClientOptions>;
+
+/**
  * SelectSubset
  * @desc From `T` pick properties that exist in `U`. Simple version of Intersection.
  * Additionally, it validates, if both select and include are present. If the case, it errors.
@@ -187,7 +200,7 @@ type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
 export type XOR<T, U> =
   T extends object ?
   U extends object ?
-    (Without<T, U> & U) | (Without<U, T> & T)
+    ((Without<T, U> & U) | (Without<U, T> & T)) & object
   : U : T
 
 
@@ -385,12 +398,13 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   SysAccount: 'SysAccount',
-  SysDevice: 'SysDevice',
-  SysActivity: 'SysActivity',
   SysRole: 'SysRole',
+  SysActivity: 'SysActivity',
   SysUserRole: 'SysUserRole',
   SysRoleActivity: 'SysRoleActivity',
-  SysUserActivity: 'SysUserActivity'
+  SysUserActivity: 'SysUserActivity',
+  SysRefreshToken: 'SysRefreshToken',
+  SysLogApi: 'SysLogApi'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -406,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "sysAccount" | "sysDevice" | "sysActivity" | "sysRole" | "sysUserRole" | "sysRoleActivity" | "sysUserActivity"
+    modelProps: "sysAccount" | "sysRole" | "sysActivity" | "sysUserRole" | "sysRoleActivity" | "sysUserActivity" | "sysRefreshToken" | "sysLogApi"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -476,69 +490,69 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    SysDevice: {
-      payload: Prisma.$SysDevicePayload<ExtArgs>
-      fields: Prisma.SysDeviceFieldRefs
+    SysRole: {
+      payload: Prisma.$SysRolePayload<ExtArgs>
+      fields: Prisma.SysRoleFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.SysDeviceFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload> | null
+          args: Prisma.SysRoleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.SysDeviceFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload>
+          args: Prisma.SysRoleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
         }
         findFirst: {
-          args: Prisma.SysDeviceFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload> | null
+          args: Prisma.SysRoleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.SysDeviceFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload>
+          args: Prisma.SysRoleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
         }
         findMany: {
-          args: Prisma.SysDeviceFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload>[]
+          args: Prisma.SysRoleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>[]
         }
         create: {
-          args: Prisma.SysDeviceCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload>
+          args: Prisma.SysRoleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
         }
         createMany: {
-          args: Prisma.SysDeviceCreateManyArgs<ExtArgs>
+          args: Prisma.SysRoleCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         delete: {
-          args: Prisma.SysDeviceDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload>
+          args: Prisma.SysRoleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
         }
         update: {
-          args: Prisma.SysDeviceUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload>
+          args: Prisma.SysRoleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
         }
         deleteMany: {
-          args: Prisma.SysDeviceDeleteManyArgs<ExtArgs>
+          args: Prisma.SysRoleDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.SysDeviceUpdateManyArgs<ExtArgs>
+          args: Prisma.SysRoleUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         upsert: {
-          args: Prisma.SysDeviceUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysDevicePayload>
+          args: Prisma.SysRoleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
         }
         aggregate: {
-          args: Prisma.SysDeviceAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSysDevice>
+          args: Prisma.SysRoleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSysRole>
         }
         groupBy: {
-          args: Prisma.SysDeviceGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SysDeviceGroupByOutputType>[]
+          args: Prisma.SysRoleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SysRoleGroupByOutputType>[]
         }
         count: {
-          args: Prisma.SysDeviceCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SysDeviceCountAggregateOutputType> | number
+          args: Prisma.SysRoleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SysRoleCountAggregateOutputType> | number
         }
       }
     }
@@ -605,72 +619,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SysActivityCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SysActivityCountAggregateOutputType> | number
-        }
-      }
-    }
-    SysRole: {
-      payload: Prisma.$SysRolePayload<ExtArgs>
-      fields: Prisma.SysRoleFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SysRoleFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SysRoleFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
-        }
-        findFirst: {
-          args: Prisma.SysRoleFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SysRoleFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
-        }
-        findMany: {
-          args: Prisma.SysRoleFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>[]
-        }
-        create: {
-          args: Prisma.SysRoleCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
-        }
-        createMany: {
-          args: Prisma.SysRoleCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        delete: {
-          args: Prisma.SysRoleDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
-        }
-        update: {
-          args: Prisma.SysRoleUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
-        }
-        deleteMany: {
-          args: Prisma.SysRoleDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SysRoleUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        upsert: {
-          args: Prisma.SysRoleUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRolePayload>
-        }
-        aggregate: {
-          args: Prisma.SysRoleAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSysRole>
-        }
-        groupBy: {
-          args: Prisma.SysRoleGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SysRoleGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SysRoleCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SysRoleCountAggregateOutputType> | number
         }
       }
     }
@@ -872,6 +820,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SysRefreshToken: {
+      payload: Prisma.$SysRefreshTokenPayload<ExtArgs>
+      fields: Prisma.SysRefreshTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SysRefreshTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SysRefreshTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.SysRefreshTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SysRefreshTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload>
+        }
+        findMany: {
+          args: Prisma.SysRefreshTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload>[]
+        }
+        create: {
+          args: Prisma.SysRefreshTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload>
+        }
+        createMany: {
+          args: Prisma.SysRefreshTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SysRefreshTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload>
+        }
+        update: {
+          args: Prisma.SysRefreshTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.SysRefreshTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SysRefreshTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SysRefreshTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysRefreshTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.SysRefreshTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSysRefreshToken>
+        }
+        groupBy: {
+          args: Prisma.SysRefreshTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SysRefreshTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SysRefreshTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SysRefreshTokenCountAggregateOutputType> | number
+        }
+      }
+    }
+    SysLogApi: {
+      payload: Prisma.$SysLogApiPayload<ExtArgs>
+      fields: Prisma.SysLogApiFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SysLogApiFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SysLogApiFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload>
+        }
+        findFirst: {
+          args: Prisma.SysLogApiFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SysLogApiFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload>
+        }
+        findMany: {
+          args: Prisma.SysLogApiFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload>[]
+        }
+        create: {
+          args: Prisma.SysLogApiCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload>
+        }
+        createMany: {
+          args: Prisma.SysLogApiCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SysLogApiDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload>
+        }
+        update: {
+          args: Prisma.SysLogApiUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload>
+        }
+        deleteMany: {
+          args: Prisma.SysLogApiDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SysLogApiUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SysLogApiUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SysLogApiPayload>
+        }
+        aggregate: {
+          args: Prisma.SysLogApiAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSysLogApi>
+        }
+        groupBy: {
+          args: Prisma.SysLogApiGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SysLogApiGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SysLogApiCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SysLogApiCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -914,56 +994,39 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const SysAccountScalarFieldEnum = {
   id: 'id',
-  code: 'code',
-  userName: 'userName',
   email: 'email',
-  phoneNumber: 'phoneNumber',
-  password: 'password',
-  firstName: 'firstName',
-  lastName: 'lastName',
-  group: 'group',
-  base: 'base',
-  note: 'note',
-  fullNameNoAccent: 'fullNameNoAccent',
-  avatar: 'avatar',
+  passwordHash: 'passwordHash',
+  fullName: 'fullName',
+  isActive: 'isActive',
+  passwordResetTokenHash: 'passwordResetTokenHash',
+  passwordResetTokenExpiresAt: 'passwordResetTokenExpiresAt',
   createdDate: 'createdDate',
   createdById: 'createdById',
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
 export type SysAccountScalarFieldEnum = (typeof SysAccountScalarFieldEnum)[keyof typeof SysAccountScalarFieldEnum]
 
 
-export const SysDeviceScalarFieldEnum = {
+export const SysRoleScalarFieldEnum = {
   id: 'id',
-  userId: 'userId',
-  udid: 'udid',
-  osVersion: 'osVersion',
-  osName: 'osName',
-  deviceType: 'deviceType',
-  deviceName: 'deviceName',
-  deviceDescription: 'deviceDescription',
-  isActive: 'isActive',
-  refreshToken: 'refreshToken',
-  rfTokenCreateTime: 'rfTokenCreateTime',
-  rfTokenExpiryTime: 'rfTokenExpiryTime',
-  rfTokenRevokedTime: 'rfTokenRevokedTime',
-  rfTokenCreatedByIp: 'rfTokenCreatedByIp',
-  rfTokenRevokedByIp: 'rfTokenRevokedByIp',
+  name: 'name',
+  description: 'description',
+  roleType: 'roleType',
   createdDate: 'createdDate',
   createdById: 'createdById',
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
-export type SysDeviceScalarFieldEnum = (typeof SysDeviceScalarFieldEnum)[keyof typeof SysDeviceScalarFieldEnum]
+export type SysRoleScalarFieldEnum = (typeof SysRoleScalarFieldEnum)[keyof typeof SysRoleScalarFieldEnum]
 
 
 export const SysActivityScalarFieldEnum = {
@@ -977,28 +1040,11 @@ export const SysActivityScalarFieldEnum = {
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
 export type SysActivityScalarFieldEnum = (typeof SysActivityScalarFieldEnum)[keyof typeof SysActivityScalarFieldEnum]
-
-
-export const SysRoleScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  description: 'description',
-  roleType: 'roleType',
-  createdDate: 'createdDate',
-  createdById: 'createdById',
-  createdName: 'createdName',
-  updatedDate: 'updatedDate',
-  updatedById: 'updatedById',
-  updatedName: 'updatedName',
-  isDeleted: 'isDeleted'
-} as const
-
-export type SysRoleScalarFieldEnum = (typeof SysRoleScalarFieldEnum)[keyof typeof SysRoleScalarFieldEnum]
 
 
 export const SysUserRoleScalarFieldEnum = {
@@ -1011,7 +1057,7 @@ export const SysUserRoleScalarFieldEnum = {
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
@@ -1032,7 +1078,7 @@ export const SysRoleActivityScalarFieldEnum = {
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
@@ -1053,11 +1099,50 @@ export const SysUserActivityScalarFieldEnum = {
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
 export type SysUserActivityScalarFieldEnum = (typeof SysUserActivityScalarFieldEnum)[keyof typeof SysUserActivityScalarFieldEnum]
+
+
+export const SysRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  replacedByTokenHash: 'replacedByTokenHash',
+  createdDate: 'createdDate',
+  createdById: 'createdById',
+  createdName: 'createdName',
+  updatedDate: 'updatedDate',
+  updatedById: 'updatedById',
+  updater: 'updater',
+  isDeleted: 'isDeleted'
+} as const
+
+export type SysRefreshTokenScalarFieldEnum = (typeof SysRefreshTokenScalarFieldEnum)[keyof typeof SysRefreshTokenScalarFieldEnum]
+
+
+export const SysLogApiScalarFieldEnum = {
+  id: 'id',
+  module: 'module',
+  traceId: 'traceId',
+  ip: 'ip',
+  userId: 'userId',
+  userName: 'userName',
+  method: 'method',
+  url: 'url',
+  statusCode: 'statusCode',
+  durationMs: 'durationMs',
+  request: 'request',
+  response: 'response',
+  userAgent: 'userAgent',
+  createdDate: 'createdDate'
+} as const
+
+export type SysLogApiScalarFieldEnum = (typeof SysLogApiScalarFieldEnum)[keyof typeof SysLogApiScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1090,13 +1175,6 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
 
 
 /**
- * Reference to a field of type 'DateTime'
- */
-export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-/**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -1104,9 +1182,23 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'DateTime'
+ */
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
     
 
 
@@ -1126,19 +1218,10 @@ export type BatchPayload = {
 export const defineExtension = runtime.Extensions.defineExtension as unknown as runtime.Types.Extensions.ExtendsHook<"define", TypeMapCb, runtime.Types.Extensions.DefaultArgs>
 export type DefaultPrismaClient = PrismaClient
 export type ErrorFormat = 'pretty' | 'colorless' | 'minimal'
-export type PrismaClientOptions = ({
-  /**
-   * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-pg`.
-   */
-  adapter: runtime.SqlDriverAdapterFactory
-  accelerateUrl?: never
-} | {
-  /**
-   * Prisma Accelerate URL allowing the client to connect through Accelerate instead of a direct database.
-   */
-  accelerateUrl: string
-  adapter?: never
-}) & {
+/**
+ * Options common to all variants of `PrismaClientOptions`, regardless of whether you connect to your database through a driver adapter or through Prisma Accelerate.
+ */
+export interface PrismaClientBaseOptions {
   /**
    * @default "colorless"
    */
@@ -1225,14 +1308,65 @@ export type PrismaClientOptions = ({
    */
   queryPlanCacheMaxSize?: number
 }
+
+/**
+ * `PrismaClient` options for connecting to your database through Prisma Accelerate instead of a driver adapter.
+ * 
+ * Learn more: https://pris.ly/d/accelerate
+ */
+export interface PrismaClientOptionsWithAccelerateUrl extends PrismaClientBaseOptions {
+  /**
+   * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
+   * 
+   * Learn more: https://pris.ly/d/accelerate
+   */
+  accelerateUrl: string
+  adapter?: never
+}
+
+/**
+ * `PrismaClient` options for connecting to your database through a driver adapter. This is the common case in Prisma 7.
+ * 
+ * Learn more: https://pris.ly/d/driver-adapters
+ */
+export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions {
+  /**
+   * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
+   * 
+   * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
+   * 
+   * Learn more: https://pris.ly/d/driver-adapters
+   * 
+   * @example
+   * ```ts
+   * import { PrismaPg } from '@prisma/adapter-pg'
+   * import { PrismaClient } from './generated/prisma/client'
+   * 
+   * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * const prisma = new PrismaClient({ adapter })
+   * ```
+   */
+  adapter: runtime.SqlDriverAdapterFactory
+  accelerateUrl?: never
+}
+
+/**
+ * Options passed to the `PrismaClient` constructor.
+ * 
+ * A driver adapter (or, alternatively, a Prisma Accelerate URL) is **required**. See {@link PrismaClientOptionsWithAdapter} and {@link PrismaClientOptionsWithAccelerateUrl} for the two variants. All other properties live in {@link PrismaClientBaseOptions} and are optional.
+ * 
+ * Learn more about driver adapters: https://pris.ly/d/driver-adapters
+ */
+export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   sysAccount?: Prisma.SysAccountOmit
-  sysDevice?: Prisma.SysDeviceOmit
-  sysActivity?: Prisma.SysActivityOmit
   sysRole?: Prisma.SysRoleOmit
+  sysActivity?: Prisma.SysActivityOmit
   sysUserRole?: Prisma.SysUserRoleOmit
   sysRoleActivity?: Prisma.SysRoleActivityOmit
   sysUserActivity?: Prisma.SysUserActivityOmit
+  sysRefreshToken?: Prisma.SysRefreshTokenOmit
+  sysLogApi?: Prisma.SysLogApiOmit
 }
 
 /* Types for Logging */

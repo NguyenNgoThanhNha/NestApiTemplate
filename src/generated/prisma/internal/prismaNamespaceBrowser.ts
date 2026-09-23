@@ -52,12 +52,13 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   SysAccount: 'SysAccount',
-  SysDevice: 'SysDevice',
-  SysActivity: 'SysActivity',
   SysRole: 'SysRole',
+  SysActivity: 'SysActivity',
   SysUserRole: 'SysUserRole',
   SysRoleActivity: 'SysRoleActivity',
-  SysUserActivity: 'SysUserActivity'
+  SysUserActivity: 'SysUserActivity',
+  SysRefreshToken: 'SysRefreshToken',
+  SysLogApi: 'SysLogApi'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -79,56 +80,39 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const SysAccountScalarFieldEnum = {
   id: 'id',
-  code: 'code',
-  userName: 'userName',
   email: 'email',
-  phoneNumber: 'phoneNumber',
-  password: 'password',
-  firstName: 'firstName',
-  lastName: 'lastName',
-  group: 'group',
-  base: 'base',
-  note: 'note',
-  fullNameNoAccent: 'fullNameNoAccent',
-  avatar: 'avatar',
+  passwordHash: 'passwordHash',
+  fullName: 'fullName',
+  isActive: 'isActive',
+  passwordResetTokenHash: 'passwordResetTokenHash',
+  passwordResetTokenExpiresAt: 'passwordResetTokenExpiresAt',
   createdDate: 'createdDate',
   createdById: 'createdById',
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
 export type SysAccountScalarFieldEnum = (typeof SysAccountScalarFieldEnum)[keyof typeof SysAccountScalarFieldEnum]
 
 
-export const SysDeviceScalarFieldEnum = {
+export const SysRoleScalarFieldEnum = {
   id: 'id',
-  userId: 'userId',
-  udid: 'udid',
-  osVersion: 'osVersion',
-  osName: 'osName',
-  deviceType: 'deviceType',
-  deviceName: 'deviceName',
-  deviceDescription: 'deviceDescription',
-  isActive: 'isActive',
-  refreshToken: 'refreshToken',
-  rfTokenCreateTime: 'rfTokenCreateTime',
-  rfTokenExpiryTime: 'rfTokenExpiryTime',
-  rfTokenRevokedTime: 'rfTokenRevokedTime',
-  rfTokenCreatedByIp: 'rfTokenCreatedByIp',
-  rfTokenRevokedByIp: 'rfTokenRevokedByIp',
+  name: 'name',
+  description: 'description',
+  roleType: 'roleType',
   createdDate: 'createdDate',
   createdById: 'createdById',
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
-export type SysDeviceScalarFieldEnum = (typeof SysDeviceScalarFieldEnum)[keyof typeof SysDeviceScalarFieldEnum]
+export type SysRoleScalarFieldEnum = (typeof SysRoleScalarFieldEnum)[keyof typeof SysRoleScalarFieldEnum]
 
 
 export const SysActivityScalarFieldEnum = {
@@ -142,28 +126,11 @@ export const SysActivityScalarFieldEnum = {
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
 export type SysActivityScalarFieldEnum = (typeof SysActivityScalarFieldEnum)[keyof typeof SysActivityScalarFieldEnum]
-
-
-export const SysRoleScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  description: 'description',
-  roleType: 'roleType',
-  createdDate: 'createdDate',
-  createdById: 'createdById',
-  createdName: 'createdName',
-  updatedDate: 'updatedDate',
-  updatedById: 'updatedById',
-  updatedName: 'updatedName',
-  isDeleted: 'isDeleted'
-} as const
-
-export type SysRoleScalarFieldEnum = (typeof SysRoleScalarFieldEnum)[keyof typeof SysRoleScalarFieldEnum]
 
 
 export const SysUserRoleScalarFieldEnum = {
@@ -176,7 +143,7 @@ export const SysUserRoleScalarFieldEnum = {
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
@@ -197,7 +164,7 @@ export const SysRoleActivityScalarFieldEnum = {
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
@@ -218,11 +185,50 @@ export const SysUserActivityScalarFieldEnum = {
   createdName: 'createdName',
   updatedDate: 'updatedDate',
   updatedById: 'updatedById',
-  updatedName: 'updatedName',
+  updater: 'updater',
   isDeleted: 'isDeleted'
 } as const
 
 export type SysUserActivityScalarFieldEnum = (typeof SysUserActivityScalarFieldEnum)[keyof typeof SysUserActivityScalarFieldEnum]
+
+
+export const SysRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  replacedByTokenHash: 'replacedByTokenHash',
+  createdDate: 'createdDate',
+  createdById: 'createdById',
+  createdName: 'createdName',
+  updatedDate: 'updatedDate',
+  updatedById: 'updatedById',
+  updater: 'updater',
+  isDeleted: 'isDeleted'
+} as const
+
+export type SysRefreshTokenScalarFieldEnum = (typeof SysRefreshTokenScalarFieldEnum)[keyof typeof SysRefreshTokenScalarFieldEnum]
+
+
+export const SysLogApiScalarFieldEnum = {
+  id: 'id',
+  module: 'module',
+  traceId: 'traceId',
+  ip: 'ip',
+  userId: 'userId',
+  userName: 'userName',
+  method: 'method',
+  url: 'url',
+  statusCode: 'statusCode',
+  durationMs: 'durationMs',
+  request: 'request',
+  response: 'response',
+  userAgent: 'userAgent',
+  createdDate: 'createdDate'
+} as const
+
+export type SysLogApiScalarFieldEnum = (typeof SysLogApiScalarFieldEnum)[keyof typeof SysLogApiScalarFieldEnum]
 
 
 export const SortOrder = {

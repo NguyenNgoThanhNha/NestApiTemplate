@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model SysRoleActivity
- * 
+ * Sys_RoleActivity — quyền C/R/U/D của role trên một activity.
  */
 export type SysRoleActivityModel = runtime.Types.Result.DefaultSelection<Prisma.$SysRoleActivityPayload>
 
@@ -38,7 +38,7 @@ export type SysRoleActivityMinAggregateOutputType = {
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean | null
 }
 
@@ -56,7 +56,7 @@ export type SysRoleActivityMaxAggregateOutputType = {
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean | null
 }
 
@@ -74,7 +74,7 @@ export type SysRoleActivityCountAggregateOutputType = {
   createdName: number
   updatedDate: number
   updatedById: number
-  updatedName: number
+  updater: number
   isDeleted: number
   _all: number
 }
@@ -94,7 +94,7 @@ export type SysRoleActivityMinAggregateInputType = {
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
 }
 
@@ -112,7 +112,7 @@ export type SysRoleActivityMaxAggregateInputType = {
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
 }
 
@@ -130,7 +130,7 @@ export type SysRoleActivityCountAggregateInputType = {
   createdName?: true
   updatedDate?: true
   updatedById?: true
-  updatedName?: true
+  updater?: true
   isDeleted?: true
   _all?: true
 }
@@ -217,11 +217,11 @@ export type SysRoleActivityGroupByOutputType = {
   d: boolean
   description: string | null
   createdDate: Date
-  createdById: string
+  createdById: string | null
   createdName: string | null
   updatedDate: Date | null
   updatedById: string | null
-  updatedName: string | null
+  updater: string | null
   isDeleted: boolean
   _count: SysRoleActivityCountAggregateOutputType | null
   _min: SysRoleActivityMinAggregateOutputType | null
@@ -256,11 +256,11 @@ export type SysRoleActivityWhereInput = {
   d?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
   description?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
   createdDate?: Prisma.DateTimeFilter<"SysRoleActivity"> | Date | string
-  createdById?: Prisma.StringFilter<"SysRoleActivity"> | string
+  createdById?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
   createdName?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
   updatedDate?: Prisma.DateTimeNullableFilter<"SysRoleActivity"> | Date | string | null
   updatedById?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
-  updatedName?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
+  updater?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
   isDeleted?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
   role?: Prisma.XOR<Prisma.SysRoleScalarRelationFilter, Prisma.SysRoleWhereInput>
   activity?: Prisma.XOR<Prisma.SysActivityScalarRelationFilter, Prisma.SysActivityWhereInput>
@@ -276,11 +276,11 @@ export type SysRoleActivityOrderByWithRelationInput = {
   d?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdDate?: Prisma.SortOrder
-  createdById?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdName?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedDate?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  updater?: Prisma.SortOrderInput | Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   role?: Prisma.SysRoleOrderByWithRelationInput
   activity?: Prisma.SysActivityOrderByWithRelationInput
@@ -288,6 +288,7 @@ export type SysRoleActivityOrderByWithRelationInput = {
 
 export type SysRoleActivityWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  roleId_activityId?: Prisma.SysRoleActivityRoleIdActivityIdCompoundUniqueInput
   AND?: Prisma.SysRoleActivityWhereInput | Prisma.SysRoleActivityWhereInput[]
   OR?: Prisma.SysRoleActivityWhereInput[]
   NOT?: Prisma.SysRoleActivityWhereInput | Prisma.SysRoleActivityWhereInput[]
@@ -299,15 +300,15 @@ export type SysRoleActivityWhereUniqueInput = Prisma.AtLeast<{
   d?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
   description?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
   createdDate?: Prisma.DateTimeFilter<"SysRoleActivity"> | Date | string
-  createdById?: Prisma.StringFilter<"SysRoleActivity"> | string
+  createdById?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
   createdName?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
   updatedDate?: Prisma.DateTimeNullableFilter<"SysRoleActivity"> | Date | string | null
   updatedById?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
-  updatedName?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
+  updater?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
   isDeleted?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
   role?: Prisma.XOR<Prisma.SysRoleScalarRelationFilter, Prisma.SysRoleWhereInput>
   activity?: Prisma.XOR<Prisma.SysActivityScalarRelationFilter, Prisma.SysActivityWhereInput>
-}, "id">
+}, "id" | "roleId_activityId">
 
 export type SysRoleActivityOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -319,11 +320,11 @@ export type SysRoleActivityOrderByWithAggregationInput = {
   d?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   createdDate?: Prisma.SortOrder
-  createdById?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdName?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedDate?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  updater?: Prisma.SortOrderInput | Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   _count?: Prisma.SysRoleActivityCountOrderByAggregateInput
   _max?: Prisma.SysRoleActivityMaxOrderByAggregateInput
@@ -343,34 +344,34 @@ export type SysRoleActivityScalarWhereWithAggregatesInput = {
   d?: Prisma.BoolWithAggregatesFilter<"SysRoleActivity"> | boolean
   description?: Prisma.StringNullableWithAggregatesFilter<"SysRoleActivity"> | string | null
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"SysRoleActivity"> | Date | string
-  createdById?: Prisma.StringWithAggregatesFilter<"SysRoleActivity"> | string
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"SysRoleActivity"> | string | null
   createdName?: Prisma.StringNullableWithAggregatesFilter<"SysRoleActivity"> | string | null
   updatedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SysRoleActivity"> | Date | string | null
   updatedById?: Prisma.StringNullableWithAggregatesFilter<"SysRoleActivity"> | string | null
-  updatedName?: Prisma.StringNullableWithAggregatesFilter<"SysRoleActivity"> | string | null
+  updater?: Prisma.StringNullableWithAggregatesFilter<"SysRoleActivity"> | string | null
   isDeleted?: Prisma.BoolWithAggregatesFilter<"SysRoleActivity"> | boolean
 }
 
 export type SysRoleActivityCreateInput = {
-  id: string
+  id?: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
   role: Prisma.SysRoleCreateNestedOneWithoutRoleActivitiesInput
   activity: Prisma.SysActivityCreateNestedOneWithoutRoleActivitiesInput
 }
 
 export type SysRoleActivityUncheckedCreateInput = {
-  id: string
+  id?: string
   roleId: string
   activityId: string
   c: boolean
@@ -378,12 +379,12 @@ export type SysRoleActivityUncheckedCreateInput = {
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
@@ -395,11 +396,11 @@ export type SysRoleActivityUpdateInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.SysRoleUpdateOneRequiredWithoutRoleActivitiesNestedInput
   activity?: Prisma.SysActivityUpdateOneRequiredWithoutRoleActivitiesNestedInput
@@ -415,16 +416,16 @@ export type SysRoleActivityUncheckedUpdateInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SysRoleActivityCreateManyInput = {
-  id: string
+  id?: string
   roleId: string
   activityId: string
   c: boolean
@@ -432,12 +433,12 @@ export type SysRoleActivityCreateManyInput = {
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
@@ -449,11 +450,11 @@ export type SysRoleActivityUpdateManyMutationInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -467,11 +468,11 @@ export type SysRoleActivityUncheckedUpdateManyInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -483,6 +484,11 @@ export type SysRoleActivityListRelationFilter = {
 
 export type SysRoleActivityOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type SysRoleActivityRoleIdActivityIdCompoundUniqueInput = {
+  roleId: string
+  activityId: string
 }
 
 export type SysRoleActivityCountOrderByAggregateInput = {
@@ -499,7 +505,7 @@ export type SysRoleActivityCountOrderByAggregateInput = {
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
 }
 
@@ -517,7 +523,7 @@ export type SysRoleActivityMaxOrderByAggregateInput = {
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
 }
 
@@ -535,50 +541,8 @@ export type SysRoleActivityMinOrderByAggregateInput = {
   createdName?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
-  updatedName?: Prisma.SortOrder
+  updater?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
-}
-
-export type SysRoleActivityCreateNestedManyWithoutActivityInput = {
-  create?: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput> | Prisma.SysRoleActivityCreateWithoutActivityInput[] | Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput[]
-  connectOrCreate?: Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput | Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput[]
-  createMany?: Prisma.SysRoleActivityCreateManyActivityInputEnvelope
-  connect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-}
-
-export type SysRoleActivityUncheckedCreateNestedManyWithoutActivityInput = {
-  create?: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput> | Prisma.SysRoleActivityCreateWithoutActivityInput[] | Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput[]
-  connectOrCreate?: Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput | Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput[]
-  createMany?: Prisma.SysRoleActivityCreateManyActivityInputEnvelope
-  connect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-}
-
-export type SysRoleActivityUpdateManyWithoutActivityNestedInput = {
-  create?: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput> | Prisma.SysRoleActivityCreateWithoutActivityInput[] | Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput[]
-  connectOrCreate?: Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput | Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput[]
-  upsert?: Prisma.SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput | Prisma.SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput[]
-  createMany?: Prisma.SysRoleActivityCreateManyActivityInputEnvelope
-  set?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-  disconnect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-  delete?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-  connect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-  update?: Prisma.SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput | Prisma.SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput[]
-  updateMany?: Prisma.SysRoleActivityUpdateManyWithWhereWithoutActivityInput | Prisma.SysRoleActivityUpdateManyWithWhereWithoutActivityInput[]
-  deleteMany?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
-}
-
-export type SysRoleActivityUncheckedUpdateManyWithoutActivityNestedInput = {
-  create?: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput> | Prisma.SysRoleActivityCreateWithoutActivityInput[] | Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput[]
-  connectOrCreate?: Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput | Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput[]
-  upsert?: Prisma.SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput | Prisma.SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput[]
-  createMany?: Prisma.SysRoleActivityCreateManyActivityInputEnvelope
-  set?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-  disconnect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-  delete?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-  connect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
-  update?: Prisma.SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput | Prisma.SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput[]
-  updateMany?: Prisma.SysRoleActivityUpdateManyWithWhereWithoutActivityInput | Prisma.SysRoleActivityUpdateManyWithWhereWithoutActivityInput[]
-  deleteMany?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
 }
 
 export type SysRoleActivityCreateNestedManyWithoutRoleInput = {
@@ -623,117 +587,79 @@ export type SysRoleActivityUncheckedUpdateManyWithoutRoleNestedInput = {
   deleteMany?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
 }
 
-export type SysRoleActivityCreateWithoutActivityInput = {
-  id: string
-  c: boolean
-  r: boolean
-  u: boolean
-  d: boolean
-  description?: string | null
-  createdDate: Date | string
-  createdById: string
-  createdName?: string | null
-  updatedDate?: Date | string | null
-  updatedById?: string | null
-  updatedName?: string | null
-  isDeleted?: boolean
-  role: Prisma.SysRoleCreateNestedOneWithoutRoleActivitiesInput
+export type SysRoleActivityCreateNestedManyWithoutActivityInput = {
+  create?: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput> | Prisma.SysRoleActivityCreateWithoutActivityInput[] | Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput[]
+  connectOrCreate?: Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput | Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput[]
+  createMany?: Prisma.SysRoleActivityCreateManyActivityInputEnvelope
+  connect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
 }
 
-export type SysRoleActivityUncheckedCreateWithoutActivityInput = {
-  id: string
-  roleId: string
-  c: boolean
-  r: boolean
-  u: boolean
-  d: boolean
-  description?: string | null
-  createdDate: Date | string
-  createdById: string
-  createdName?: string | null
-  updatedDate?: Date | string | null
-  updatedById?: string | null
-  updatedName?: string | null
-  isDeleted?: boolean
+export type SysRoleActivityUncheckedCreateNestedManyWithoutActivityInput = {
+  create?: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput> | Prisma.SysRoleActivityCreateWithoutActivityInput[] | Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput[]
+  connectOrCreate?: Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput | Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput[]
+  createMany?: Prisma.SysRoleActivityCreateManyActivityInputEnvelope
+  connect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
 }
 
-export type SysRoleActivityCreateOrConnectWithoutActivityInput = {
-  where: Prisma.SysRoleActivityWhereUniqueInput
-  create: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput>
+export type SysRoleActivityUpdateManyWithoutActivityNestedInput = {
+  create?: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput> | Prisma.SysRoleActivityCreateWithoutActivityInput[] | Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput[]
+  connectOrCreate?: Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput | Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput[]
+  upsert?: Prisma.SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput | Prisma.SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput[]
+  createMany?: Prisma.SysRoleActivityCreateManyActivityInputEnvelope
+  set?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
+  disconnect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
+  delete?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
+  connect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
+  update?: Prisma.SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput | Prisma.SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput[]
+  updateMany?: Prisma.SysRoleActivityUpdateManyWithWhereWithoutActivityInput | Prisma.SysRoleActivityUpdateManyWithWhereWithoutActivityInput[]
+  deleteMany?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
 }
 
-export type SysRoleActivityCreateManyActivityInputEnvelope = {
-  data: Prisma.SysRoleActivityCreateManyActivityInput | Prisma.SysRoleActivityCreateManyActivityInput[]
-}
-
-export type SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput = {
-  where: Prisma.SysRoleActivityWhereUniqueInput
-  update: Prisma.XOR<Prisma.SysRoleActivityUpdateWithoutActivityInput, Prisma.SysRoleActivityUncheckedUpdateWithoutActivityInput>
-  create: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput>
-}
-
-export type SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput = {
-  where: Prisma.SysRoleActivityWhereUniqueInput
-  data: Prisma.XOR<Prisma.SysRoleActivityUpdateWithoutActivityInput, Prisma.SysRoleActivityUncheckedUpdateWithoutActivityInput>
-}
-
-export type SysRoleActivityUpdateManyWithWhereWithoutActivityInput = {
-  where: Prisma.SysRoleActivityScalarWhereInput
-  data: Prisma.XOR<Prisma.SysRoleActivityUpdateManyMutationInput, Prisma.SysRoleActivityUncheckedUpdateManyWithoutActivityInput>
-}
-
-export type SysRoleActivityScalarWhereInput = {
-  AND?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
-  OR?: Prisma.SysRoleActivityScalarWhereInput[]
-  NOT?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
-  id?: Prisma.StringFilter<"SysRoleActivity"> | string
-  roleId?: Prisma.StringFilter<"SysRoleActivity"> | string
-  activityId?: Prisma.StringFilter<"SysRoleActivity"> | string
-  c?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
-  r?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
-  u?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
-  d?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
-  description?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
-  createdDate?: Prisma.DateTimeFilter<"SysRoleActivity"> | Date | string
-  createdById?: Prisma.StringFilter<"SysRoleActivity"> | string
-  createdName?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
-  updatedDate?: Prisma.DateTimeNullableFilter<"SysRoleActivity"> | Date | string | null
-  updatedById?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
-  updatedName?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
-  isDeleted?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
+export type SysRoleActivityUncheckedUpdateManyWithoutActivityNestedInput = {
+  create?: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput> | Prisma.SysRoleActivityCreateWithoutActivityInput[] | Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput[]
+  connectOrCreate?: Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput | Prisma.SysRoleActivityCreateOrConnectWithoutActivityInput[]
+  upsert?: Prisma.SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput | Prisma.SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput[]
+  createMany?: Prisma.SysRoleActivityCreateManyActivityInputEnvelope
+  set?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
+  disconnect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
+  delete?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
+  connect?: Prisma.SysRoleActivityWhereUniqueInput | Prisma.SysRoleActivityWhereUniqueInput[]
+  update?: Prisma.SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput | Prisma.SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput[]
+  updateMany?: Prisma.SysRoleActivityUpdateManyWithWhereWithoutActivityInput | Prisma.SysRoleActivityUpdateManyWithWhereWithoutActivityInput[]
+  deleteMany?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
 }
 
 export type SysRoleActivityCreateWithoutRoleInput = {
-  id: string
+  id?: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
   activity: Prisma.SysActivityCreateNestedOneWithoutRoleActivitiesInput
 }
 
 export type SysRoleActivityUncheckedCreateWithoutRoleInput = {
-  id: string
+  id?: string
   activityId: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
@@ -762,88 +688,100 @@ export type SysRoleActivityUpdateManyWithWhereWithoutRoleInput = {
   data: Prisma.XOR<Prisma.SysRoleActivityUpdateManyMutationInput, Prisma.SysRoleActivityUncheckedUpdateManyWithoutRoleInput>
 }
 
-export type SysRoleActivityCreateManyActivityInput = {
-  id: string
+export type SysRoleActivityScalarWhereInput = {
+  AND?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
+  OR?: Prisma.SysRoleActivityScalarWhereInput[]
+  NOT?: Prisma.SysRoleActivityScalarWhereInput | Prisma.SysRoleActivityScalarWhereInput[]
+  id?: Prisma.StringFilter<"SysRoleActivity"> | string
+  roleId?: Prisma.StringFilter<"SysRoleActivity"> | string
+  activityId?: Prisma.StringFilter<"SysRoleActivity"> | string
+  c?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
+  r?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
+  u?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
+  d?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
+  description?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
+  createdDate?: Prisma.DateTimeFilter<"SysRoleActivity"> | Date | string
+  createdById?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
+  createdName?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
+  updatedDate?: Prisma.DateTimeNullableFilter<"SysRoleActivity"> | Date | string | null
+  updatedById?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
+  updater?: Prisma.StringNullableFilter<"SysRoleActivity"> | string | null
+  isDeleted?: Prisma.BoolFilter<"SysRoleActivity"> | boolean
+}
+
+export type SysRoleActivityCreateWithoutActivityInput = {
+  id?: string
+  c: boolean
+  r: boolean
+  u: boolean
+  d: boolean
+  description?: string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+  role: Prisma.SysRoleCreateNestedOneWithoutRoleActivitiesInput
+}
+
+export type SysRoleActivityUncheckedCreateWithoutActivityInput = {
+  id?: string
   roleId: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
-export type SysRoleActivityUpdateWithoutActivityInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
-  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  role?: Prisma.SysRoleUpdateOneRequiredWithoutRoleActivitiesNestedInput
+export type SysRoleActivityCreateOrConnectWithoutActivityInput = {
+  where: Prisma.SysRoleActivityWhereUniqueInput
+  create: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput>
 }
 
-export type SysRoleActivityUncheckedUpdateWithoutActivityInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  roleId?: Prisma.StringFieldUpdateOperationsInput | string
-  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
-  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+export type SysRoleActivityCreateManyActivityInputEnvelope = {
+  data: Prisma.SysRoleActivityCreateManyActivityInput | Prisma.SysRoleActivityCreateManyActivityInput[]
 }
 
-export type SysRoleActivityUncheckedUpdateManyWithoutActivityInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  roleId?: Prisma.StringFieldUpdateOperationsInput | string
-  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
-  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+export type SysRoleActivityUpsertWithWhereUniqueWithoutActivityInput = {
+  where: Prisma.SysRoleActivityWhereUniqueInput
+  update: Prisma.XOR<Prisma.SysRoleActivityUpdateWithoutActivityInput, Prisma.SysRoleActivityUncheckedUpdateWithoutActivityInput>
+  create: Prisma.XOR<Prisma.SysRoleActivityCreateWithoutActivityInput, Prisma.SysRoleActivityUncheckedCreateWithoutActivityInput>
+}
+
+export type SysRoleActivityUpdateWithWhereUniqueWithoutActivityInput = {
+  where: Prisma.SysRoleActivityWhereUniqueInput
+  data: Prisma.XOR<Prisma.SysRoleActivityUpdateWithoutActivityInput, Prisma.SysRoleActivityUncheckedUpdateWithoutActivityInput>
+}
+
+export type SysRoleActivityUpdateManyWithWhereWithoutActivityInput = {
+  where: Prisma.SysRoleActivityScalarWhereInput
+  data: Prisma.XOR<Prisma.SysRoleActivityUpdateManyMutationInput, Prisma.SysRoleActivityUncheckedUpdateManyWithoutActivityInput>
 }
 
 export type SysRoleActivityCreateManyRoleInput = {
-  id: string
+  id?: string
   activityId: string
   c: boolean
   r: boolean
   u: boolean
   d: boolean
   description?: string | null
-  createdDate: Date | string
-  createdById: string
+  createdDate?: Date | string
+  createdById?: string | null
   createdName?: string | null
   updatedDate?: Date | string | null
   updatedById?: string | null
-  updatedName?: string | null
+  updater?: string | null
   isDeleted?: boolean
 }
 
@@ -855,11 +793,11 @@ export type SysRoleActivityUpdateWithoutRoleInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activity?: Prisma.SysActivityUpdateOneRequiredWithoutRoleActivitiesNestedInput
 }
@@ -873,11 +811,11 @@ export type SysRoleActivityUncheckedUpdateWithoutRoleInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -890,11 +828,79 @@ export type SysRoleActivityUncheckedUpdateManyWithoutRoleInput = {
   d?: Prisma.BoolFieldUpdateOperationsInput | boolean
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type SysRoleActivityCreateManyActivityInput = {
+  id?: string
+  roleId: string
+  c: boolean
+  r: boolean
+  u: boolean
+  d: boolean
+  description?: string | null
+  createdDate?: Date | string
+  createdById?: string | null
+  createdName?: string | null
+  updatedDate?: Date | string | null
+  updatedById?: string | null
+  updater?: string | null
+  isDeleted?: boolean
+}
+
+export type SysRoleActivityUpdateWithoutActivityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.SysRoleUpdateOneRequiredWithoutRoleActivitiesNestedInput
+}
+
+export type SysRoleActivityUncheckedUpdateWithoutActivityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type SysRoleActivityUncheckedUpdateManyWithoutActivityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
+  c?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  r?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  u?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  d?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updater?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -914,7 +920,7 @@ export type SysRoleActivitySelect<ExtArgs extends runtime.Types.Extensions.Inter
   createdName?: boolean
   updatedDate?: boolean
   updatedById?: boolean
-  updatedName?: boolean
+  updater?: boolean
   isDeleted?: boolean
   role?: boolean | Prisma.SysRoleDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.SysActivityDefaultArgs<ExtArgs>
@@ -936,11 +942,11 @@ export type SysRoleActivitySelectScalar = {
   createdName?: boolean
   updatedDate?: boolean
   updatedById?: boolean
-  updatedName?: boolean
+  updater?: boolean
   isDeleted?: boolean
 }
 
-export type SysRoleActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roleId" | "activityId" | "c" | "r" | "u" | "d" | "description" | "createdDate" | "createdById" | "createdName" | "updatedDate" | "updatedById" | "updatedName" | "isDeleted", ExtArgs["result"]["sysRoleActivity"]>
+export type SysRoleActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roleId" | "activityId" | "c" | "r" | "u" | "d" | "description" | "createdDate" | "createdById" | "createdName" | "updatedDate" | "updatedById" | "updater" | "isDeleted", ExtArgs["result"]["sysRoleActivity"]>
 export type SysRoleActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.SysRoleDefaultArgs<ExtArgs>
   activity?: boolean | Prisma.SysActivityDefaultArgs<ExtArgs>
@@ -962,11 +968,11 @@ export type $SysRoleActivityPayload<ExtArgs extends runtime.Types.Extensions.Int
     d: boolean
     description: string | null
     createdDate: Date
-    createdById: string
+    createdById: string | null
     createdName: string | null
     updatedDate: Date | null
     updatedById: string | null
-    updatedName: string | null
+    updater: string | null
     isDeleted: boolean
   }, ExtArgs["result"]["sysRoleActivity"]>
   composites: {}
@@ -1352,7 +1358,7 @@ export interface SysRoleActivityFieldRefs {
   readonly createdName: Prisma.FieldRef<"SysRoleActivity", 'String'>
   readonly updatedDate: Prisma.FieldRef<"SysRoleActivity", 'DateTime'>
   readonly updatedById: Prisma.FieldRef<"SysRoleActivity", 'String'>
-  readonly updatedName: Prisma.FieldRef<"SysRoleActivity", 'String'>
+  readonly updater: Prisma.FieldRef<"SysRoleActivity", 'String'>
   readonly isDeleted: Prisma.FieldRef<"SysRoleActivity", 'Boolean'>
 }
     

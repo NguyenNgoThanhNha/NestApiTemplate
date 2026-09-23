@@ -1,52 +1,31 @@
-import { ValidationPipe } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { NestFactory, Reflector } from '@nestjs/core';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { NestFactory } from '@nestjs/core';
+import type { ConfigType } from '@nestjs/config';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { Logger } from 'nestjs-pino';
+import { configureApp } from './api/configure-app';
 import { AppModule } from './app.module';
-import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
-import { APIResourceRequest } from './shared/constants/api-resource.constant';
-import { HttpExceptionFilter } from './shared/filters/http-exception.filter';
-import { ResponseInterceptor } from './shared/interceptors/response.interceptor';
+import { appConfig } from './config/app.config';
+import { DatabaseInitializer } from './infrastructure/seed/database-initializer';
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  const config = app.get(ConfigService);
-
-  app.enableCors({
-    origin: true,
-    credentials: true,
-    methods: '*',
-    allowedHeaders: '*',
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    bufferLogs: true,
+    bodyParser: false, // configureApp tự đăng ký SAU middleware log API
+    rawBody: true,
   });
+  configureApp(app);
 
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      transform: true,
-      transformOptions: { enableImplicitConversion: true },
-    }),
-  );
+  // Development: tạo DB + migrate + seed (≈ InitializeDatabaseAsync). Production: tắt, chạy migration trong CD.
+  await app.get(DatabaseInitializer).initialize();
 
-  app.useGlobalFilters(new HttpExceptionFilter());
-  app.useGlobalInterceptors(new ResponseInterceptor());
-  app.useGlobalGuards(new JwtAuthGuard(app.get(Reflector)));
-
-  const swagger = new DocumentBuilder()
-    .setTitle('API TMS')
-    .setDescription('NestJS + Prisma + UnitOfWork (port of ServerApiTemplate)')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .addApiKey(
-      { type: 'apiKey', name: APIResourceRequest.X_DEVICE_UDID, in: 'header' },
-      'X_DEVICE_UDID',
-    )
-    .build();
-
-  SwaggerModule.setup('swagger', app, SwaggerModule.createDocument(app, swagger));
-
-  const port = config.get<number>('port') ?? 3000;
-  await app.listen(port);
-  console.log(`http://localhost:${port} | Swagger: http://localhost:${port}/swagger`);
+  const config = app.get<ConfigType<typeof appConfig>>(appConfig.KEY);
+  await app.listen(config.port);
+  app
+    .get(Logger)
+    .log(
+      `API http://localhost:${config.port} | Swagger http://localhost:${config.port}/swagger | env=${config.environment}`,
+      'Bootstrap',
+    );
 }
 
-bootstrap();
+void bootstrap();
